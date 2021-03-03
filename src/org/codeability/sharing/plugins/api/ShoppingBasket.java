@@ -10,6 +10,9 @@ public class ShoppingBasket {
 		this.exerciseInfo = exerciseInfo;
 	}
 
+	public ShoppingBasket() {
+		// JSON
+	}
 	/**
 	 * @return the userInfo
 	 */
@@ -46,6 +49,9 @@ public class ShoppingBasket {
 			this.email = email;
 		}
 
+		public UserInfo() {
+			// JSON
+		}
 		/**
 		 * @return the email
 		 */
@@ -71,6 +77,10 @@ public class ShoppingBasket {
 			this.title = title;
 			this.setGitLabProjectId(gitLabProjectId);
 			this.gitLabURI = gitLabURI;
+		}
+
+		public ExerciseInfo() {
+			// JSON
 		}
 
 		/**
