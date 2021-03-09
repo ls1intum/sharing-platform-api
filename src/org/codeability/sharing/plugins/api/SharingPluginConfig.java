@@ -1,83 +1,100 @@
 package org.codeability.sharing.plugins.api;
 
+/**
+ * Represents the configuration of a plugin.
+ * It provides the actions a plugin supports.
+ * @author Michael Breu
+ *
+ */
 public class SharingPluginConfig {
 	
+	/**
+	 * the actions that a plugin supports. It contains a name, 
+	 * a command name, and
+	 * an importService URL (not a REST URL, but a callback via Browser redirect)
+	 * 
+	 * @author Michael Breu
+	 *
+	 */
 	public static class Action {
-		private String actionName;
 		
-	    private String importServiceURL;
+		/**
+		 * the id of this action.
+		 * An arbitrary String, unique for this plugin.
+		 */
+		public String actionId;
+		/**
+		 * the call back for this action (in order to be called back).
+		 * When the action is invoked the call back URL is extended by 
+		 * <ol>
+		 *   <li>the shoppingBasketToken</li>
+		 *   <li>the apiBaseURL for a REST based callback as query parameter</li>
+		 *   <li>the returnURL a URL that should be redirected to, to get back to the original application, as query parameter</li>
+		 * </ol>
+		 * e.g. http://localhost:8081/sharingImport/<b>10e1a1b5-74da-43a9-80eb-67a2b9cd0f93</b>?<b>returnURL=http://localhost:8080</b>&<b>apiBaseURL=http://localhost:8080/api</b>
+		 */
+	    public String actionTransferURL;
+	    /**
+	     * a descriptive name of the action. 
+	     * For presentation to the end user.
+	     * E.g. "Export to Artemis"
+	     */
+	    public String actionName;
+	    /**
+	     * a boolean expression on the exercise meta data to filter the relevant exercises for this action.
+	     * The expression is defined in java expression language (see https://docs.oracle.com/javaee/6/tutorial/doc/gjddd.html).
+	     * 
+	     * e.g. "metadata.type.externalName=='programming exercise"
+	     */
+	    public String filterELExpression;
+	   
+	    /**
+	     * 
+	     * @param actionName
+	     * @param actionTransferURL
+	     * @param actionId
+	     * @param filterELExpression
+	     */
 	    
-	    public Action(String actionName, String importServiceURL) {
+	    
+	    public Action(String actionId, String actionTransferURL, String actionName, String filterELExpression) {
 			super();
+			this.actionId = actionId;
 			this.actionName = actionName;
-			this.importServiceURL = importServiceURL;
+			this.actionTransferURL = actionTransferURL;
+			this.filterELExpression = filterELExpression;
 		}
 
 	    public Action() {
 	    	// JSON
 	    }
 
-		/**
-		 * @return the actionName
-		 */
-		public String getActionName() {
-			return actionName;
-		}
-
-		/**
-		 * @param actionName the actionName to set
-		 */
-		public void setActionName(String actionName) {
-			this.actionName = actionName;
-		}
-
-		public String getImportServiceURL() {
-	        return importServiceURL;
-	    }
-
-	    public void setImportServiceURL(String importServiceURL) {
-	        this.importServiceURL = importServiceURL;
-	    }
-		
 	}
 	
-	private String pluginName;
+	/**
+	 * the version of this plugin config.
+	 */
+	public String version = "0.1";
 	
+	/**
+	 * the name of this plugin.
+	 */
+	public String pluginName;
+	
+	/**
+	 * the list of actions supported by this plugin.
+	 */
+	public Action[] actions;
+
 	public SharingPluginConfig(String pluginName, Action[] actions) {
 		super();
 		this.pluginName = pluginName;
 		this.actions = actions;
 	}
 
-	private Action[] actions;
 
     public SharingPluginConfig() {
     	// JSON
     }
-
-	public String getPluginName() {
-		return pluginName;
-	}
-
-	public void setPluginName(String pluginName) {
-		this.pluginName = pluginName;
-	}
-
-	/**
-	 * @return the actions
-	 */
-	public Action[] getActions() {
-		return actions;
-	}
-
-	/**
-	 * @param actions the actions to set
-	 */
-	public void setActions(Action[] actions) {
-		this.actions = actions;
-	}
-
-
-
 
 }
