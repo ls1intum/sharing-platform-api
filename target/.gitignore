@@ -3,3 +3,11 @@
 /maven-status/
 /test-classes/
 /classes/
+/apidocs/
+/javadoc-bundle-options/
+/*-javadoc.jar
+/*-sources.jar
+
+/SharingPluginPlatformAPI-0.0.1.jar
+/SharingPluginPlattformAPI-0.0.1.jar
+/maven-javadoc-plugin-stale-data.txt
