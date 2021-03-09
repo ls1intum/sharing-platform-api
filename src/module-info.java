@@ -1,3 +1,8 @@
-module sharingPluginPlattform {
+/**
+ * module for sharing platform api
+ * @author Michael Breu
+ *
+ */
+module sharingPluginPlatform {
 	exports org.codeability.sharing.plugins.api;
 }

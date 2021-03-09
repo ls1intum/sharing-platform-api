@@ -31,7 +31,7 @@ public class SharingPluginConfig {
 		 *   <li>the apiBaseURL for a REST based callback as query parameter</li>
 		 *   <li>the returnURL a URL that should be redirected to, to get back to the original application, as query parameter</li>
 		 * </ol>
-		 * e.g. http://localhost:8081/sharingImport/<b>10e1a1b5-74da-43a9-80eb-67a2b9cd0f93</b>?<b>returnURL=http://localhost:8080</b>&<b>apiBaseURL=http://localhost:8080/api</b>
+		 * e.g. http://localhost:8081/sharingImport/<b>10e1a1b5-74da-43a9-80eb-67a2b9cd0f93</b>?<b>returnURL=http://localhost:8080</b>&amp;<b>apiBaseURL=http://localhost:8080/api</b>
 		 */
 	    public String actionTransferURL;
 	    /**
@@ -86,13 +86,20 @@ public class SharingPluginConfig {
 	 */
 	public Action[] actions;
 
+	/**
+	 * convenience constructor.
+	 * @param pluginName
+	 * @param actions
+	 */
 	public SharingPluginConfig(String pluginName, Action[] actions) {
 		super();
 		this.pluginName = pluginName;
 		this.actions = actions;
 	}
 
-
+	/**
+	 * JSON constructor.
+	 */
     public SharingPluginConfig() {
     	// JSON
     }
