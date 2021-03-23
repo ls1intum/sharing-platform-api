@@ -18,11 +18,18 @@ public class ShoppingBasket {
 	 * the list of selected exercises in the basket.
 	 */
 	public ExerciseInfo[] exerciseInfo;
+	
+	/**
+	 * token valid until (msecs since 1.1.1970)
+	 */
+	public long tokenValidUntil;
 
-	public ShoppingBasket(UserInfo userInfo, ExerciseInfo[] exerciseInfo) {
+
+	public ShoppingBasket(UserInfo userInfo, ExerciseInfo[] exerciseInfo, long tokenValidUntil) {
 		super();
 		this.userInfo = userInfo;
 		this.exerciseInfo = exerciseInfo;
+		this.tokenValidUntil  = tokenValidUntil;
 	}
 
 	public ShoppingBasket() {
@@ -81,7 +88,6 @@ public class ShoppingBasket {
 		 * the project id in gitlab.
 		 */
 		public int gitLabProjectId;
-
 		/**
 		 * convenience constructor.
 		 * @param title
