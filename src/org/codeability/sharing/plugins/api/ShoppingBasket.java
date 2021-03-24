@@ -25,6 +25,20 @@ public class ShoppingBasket {
 	public long tokenValidUntil;
 
 
+	/**
+	 * just a temporary fix, to make constuctor downward compatible.
+	 * Should be fixed in development branch of sharing plattform.
+	 * @param userInfo
+	 * @param exerciseInfo
+	 */
+	@Deprecated
+	public ShoppingBasket(UserInfo userInfo, ExerciseInfo[] exerciseInfo) {
+		super();
+		this.userInfo = userInfo;
+		this.exerciseInfo = exerciseInfo;
+		this.tokenValidUntil  = System.currentTimeMillis() + 60 * 60 * 1000L;
+	}
+
 	public ShoppingBasket(UserInfo userInfo, ExerciseInfo[] exerciseInfo, long tokenValidUntil) {
 		super();
 		this.userInfo = userInfo;
