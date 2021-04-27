@@ -1,8 +1,8 @@
-package org.codeability.sharing.plugins.api;
+package org.codeability.sharing.plugins.api.search;
 
 import java.util.List;
 
-import org.codeability.sharing.plugins.api.UserProvidedMetadataDTO.ExerciseType;
+import org.codeability.sharing.plugins.api.search.UserProvidedMetadataDTO.ExerciseType;
 
 public class SearchInputMetadataDTO {
     private String programmingLanguage;

@@ -1,4 +1,4 @@
-package org.codeability.sharing.plugins.api;
+package org.codeability.sharing.plugins.api.search;
 
 import java.util.List;
 
