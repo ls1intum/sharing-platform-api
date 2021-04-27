@@ -38,7 +38,13 @@ public class SearchInputDTO {
         return metadata;
     }
 
-    public List<String> getSelectedRepository() {
+    /**
+	 * @param metadata the metadata to set
+	 */
+	public void setMetadata(SearchInputMetadataDTO metadata) {
+		this.metadata = metadata;
+	}
+	public List<String> getSelectedRepository() {
         return selectedRepository;
     }
 
