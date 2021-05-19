@@ -28,8 +28,8 @@ public class ShoppingBasket {
 	/**
 	 * just a temporary fix, to make constuctor downward compatible.
 	 * Should be fixed in development branch of sharing plattform.
-	 * @param userInfo
-	 * @param exerciseInfo
+	 * @param userInfo the user info
+	 * @param exerciseInfo the exercise infos
 	 */
 	@Deprecated
 	public ShoppingBasket(UserInfo userInfo, ExerciseInfo[] exerciseInfo) {
@@ -39,6 +39,12 @@ public class ShoppingBasket {
 		this.tokenValidUntil  = System.currentTimeMillis() + 60 * 60 * 1000L;
 	}
 
+	/**
+	 * Constructor of the shopping basket
+	 * @param userInfo the user info
+	 * @param exerciseInfo the list of exercises
+	 * @param tokenValidUntil the validity of the basket
+	 */
 	public ShoppingBasket(UserInfo userInfo, ExerciseInfo[] exerciseInfo, long tokenValidUntil) {
 		super();
 		this.userInfo = userInfo;
@@ -64,7 +70,7 @@ public class ShoppingBasket {
 
 		/**
 		 * convenience constructor.
-		 * @param email
+		 * @param email the email of the user
 		 */
 		public UserInfo(String email) {
 			super();
@@ -104,10 +110,10 @@ public class ShoppingBasket {
 		public int gitLabProjectId;
 		/**
 		 * convenience constructor.
-		 * @param title
-		 * @param gitLabProjectId
-		 * @param gitLabURI
-		 * @param keywords
+		 * @param title the title
+		 * @param gitLabProjectId the gitlab project id
+		 * @param gitLabURI the gitlab URI of the project
+		 * @param keywords the keywords
 		 */
 		public ExerciseInfo(String title, int gitLabProjectId, String gitLabURI, List<String> keywords) {
 			super();

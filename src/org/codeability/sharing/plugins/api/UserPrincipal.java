@@ -24,7 +24,7 @@ public class UserPrincipal {
 	public UserPrincipal() {
 		// JSON
 	}
-/**
+    /**
 	 * @return an informative name of the user
 	 */
 	public String getName() {

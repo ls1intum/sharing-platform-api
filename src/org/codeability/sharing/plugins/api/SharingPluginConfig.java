@@ -50,10 +50,10 @@ public class SharingPluginConfig {
 	   
 	    /**
 	     * 
-	     * @param actionName
-	     * @param actionTransferURL
-	     * @param actionId
-	     * @param filterELExpression
+	     * @param actionName the name of the action
+	     * @param actionTransferURL the transfer url, to which the action should forward the browser to
+	     * @param actionId the id of the action
+	     * @param filterELExpression some filter expression in the EL expression language
 	     */
 	    
 	    
@@ -88,8 +88,8 @@ public class SharingPluginConfig {
 
 	/**
 	 * convenience constructor.
-	 * @param pluginName
-	 * @param actions
+	 * @param pluginName the name of the plugin
+	 * @param actions the list of supported actions
 	 */
 	public SharingPluginConfig(String pluginName, Action[] actions) {
 		super();

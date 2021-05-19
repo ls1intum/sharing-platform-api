@@ -23,7 +23,7 @@ public class SearchRequestDTO {
 		// JSON
 	}
 	/**
-	 * @return the query
+	 * @return the search query
 	 */
 	public SearchInputDTO getQuery() {
 		return query;
@@ -36,7 +36,7 @@ public class SearchRequestDTO {
 	}
 
 	/**
-	 * @return the userPrincipal
+	 * @return the user principal for which the retrieval should be done
 	 */
 	public UserPrincipal getUserPrincipal() {
 		return userPrincipal;
