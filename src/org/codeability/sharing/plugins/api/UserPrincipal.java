@@ -21,6 +21,9 @@ public class UserPrincipal {
 		this.gitLabAccessToken = gitLabAccessToken;
 	}
 
+    /**
+     * empty constructor for JSON.
+     */
 	public UserPrincipal() {
 		// JSON
 	}

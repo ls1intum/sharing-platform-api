@@ -65,6 +65,9 @@ public class SharingPluginConfig {
 			this.filterELExpression = filterELExpression;
 		}
 
+	    /**
+	     * empty constructor for JSON.
+	     */
 	    public Action() {
 	    	// JSON
 	    }

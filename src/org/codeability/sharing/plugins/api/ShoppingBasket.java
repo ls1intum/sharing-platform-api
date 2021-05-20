@@ -1,6 +1,6 @@
 package org.codeability.sharing.plugins.api;
 
-import java.util.List;
+import org.codeability.sharing.plugins.api.search.SearchResultDTO;
 
 /**
  * represents a collection of exercise items.
@@ -17,7 +17,7 @@ public class ShoppingBasket {
 	/**
 	 * the list of selected exercises in the basket.
 	 */
-	public ExerciseInfo[] exerciseInfo;
+	public SearchResultDTO[] exerciseInfo;
 	
 	/**
 	 * token valid until (msecs since 1.1.1970)
@@ -32,7 +32,7 @@ public class ShoppingBasket {
 	 * @param exerciseInfo the exercise infos
 	 */
 	@Deprecated
-	public ShoppingBasket(UserInfo userInfo, ExerciseInfo[] exerciseInfo) {
+	public ShoppingBasket(UserInfo userInfo, SearchResultDTO[] exerciseInfo) {
 		super();
 		this.userInfo = userInfo;
 		this.exerciseInfo = exerciseInfo;
@@ -45,13 +45,16 @@ public class ShoppingBasket {
 	 * @param exerciseInfo the list of exercises
 	 * @param tokenValidUntil the validity of the basket
 	 */
-	public ShoppingBasket(UserInfo userInfo, ExerciseInfo[] exerciseInfo, long tokenValidUntil) {
+	public ShoppingBasket(UserInfo userInfo, SearchResultDTO[] exerciseInfo, long tokenValidUntil) {
 		super();
 		this.userInfo = userInfo;
 		this.exerciseInfo = exerciseInfo;
 		this.tokenValidUntil  = tokenValidUntil;
 	}
 
+    /**
+     * empty constructor for JSON.
+     */
 	public ShoppingBasket() {
 		// JSON
 	}
@@ -85,50 +88,4 @@ public class ShoppingBasket {
 		}
 	}
 
-	/**
-	 * info about exercise in shopping basket.
-	 * @author Michael Breu
-	 *
-	 */
-	public static class ExerciseInfo {
-		
-		/**
-		 * the title of the exercise.
-		 */
-		public String title;
-		/**
-		 * the keywords of the exercise.
-		 */
-		public List<String> keywords;
-		/**
-		 * the URI of the gitlab repository (not necessary the clone URI).
-		 */
-		public String gitLabURI;
-		/**
-		 * the project id in gitlab.
-		 */
-		public int gitLabProjectId;
-		/**
-		 * convenience constructor.
-		 * @param title the title
-		 * @param gitLabProjectId the gitlab project id
-		 * @param gitLabURI the gitlab URI of the project
-		 * @param keywords the keywords
-		 */
-		public ExerciseInfo(String title, int gitLabProjectId, String gitLabURI, List<String> keywords) {
-			super();
-			this.title = title;
-			this.gitLabProjectId = gitLabProjectId;
-			this.gitLabURI = gitLabURI;
-			this.keywords = keywords;
-		}
-
-		/**
-		 * JSON constructor
-		 */
-		public ExerciseInfo() {
-			// JSON
-		}
-
-	}
 }

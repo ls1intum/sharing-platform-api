@@ -2,6 +2,10 @@ package org.codeability.sharing.plugins.api.search;
 
 import java.util.List;
 
+/**
+ * DTO for search queries
+ */
+
 public class SearchInputDTO {
     private String fulltextQuery;
     private SearchInputMetadataDTO metadata;
@@ -10,11 +14,27 @@ public class SearchInputDTO {
     private List<String> selectedFileFormat;
 
     private int page;
+    /**
+     * the default page size
+     */
 	public static final int PAGE_SIZE = 10;
 
+    /**
+     * empty constructor for JSON.
+     */
     public SearchInputDTO() {
-    	// empty for jackson
+    	// empty for JSON
     }
+    
+    /**
+     * convenience constructor for search input
+     * @param fulltextQuery the full text query
+     * @param metadata the meta data
+     * @param selectedRepository the selected repository
+     * @param selectedUniversity the selected university
+     * @param selectedFileFormat the selected file format
+     * @param page the page
+     */
     public SearchInputDTO(String fulltextQuery, SearchInputMetadataDTO metadata,
                           List<String> selectedRepository, List<String> selectedUniversity,
                           List<String> selectedFileFormat, int page) {
@@ -26,14 +46,26 @@ public class SearchInputDTO {
         this.page = page;
     }
 
+    /**
+     * returns the full text query
+     * @return
+     */
     public String getFulltextQuery() {
         return fulltextQuery;
     }
 
+    /**
+     * sets the full text query
+     * @param fulltextQuery
+     */
     public void setFulltextQuery(String fulltextQuery) {
         this.fulltextQuery = fulltextQuery;
     }
 
+    /**
+     * returns the meta data
+     * @return
+     */
     public SearchInputMetadataDTO getMetadata() {
         return metadata;
     }
@@ -44,6 +76,11 @@ public class SearchInputDTO {
 	public void setMetadata(SearchInputMetadataDTO metadata) {
 		this.metadata = metadata;
 	}
+	
+	/**
+	 * returns the selected repository.
+	 * @return
+	 */
 	public List<String> getSelectedRepository() {
         return selectedRepository;
     }
