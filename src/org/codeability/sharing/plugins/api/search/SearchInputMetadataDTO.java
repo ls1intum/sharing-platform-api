@@ -7,7 +7,7 @@ import org.codeability.sharing.plugins.api.search.UserProvidedMetadataDTO.Exerci
 public class SearchInputMetadataDTO {
     private String programmingLanguage;
     private String keyword;
-    private String naturalLanguage;
+    private List<String> naturalLanguage;
     private String license;
     private String author;
     private List<UserProvidedMetadataDTO.ExerciseType> types;
@@ -17,12 +17,12 @@ public class SearchInputMetadataDTO {
 
     public SearchInputMetadataDTO(String programmingLanguage,
                                   String keyword,
-                                  String naturalLanguage,
+                                  List<String> naturalLanguage,
                                   String license,
                                   String author) {
         this.programmingLanguage = mapEmptyString(programmingLanguage);
         this.keyword = mapEmptyString(keyword);
-        this.naturalLanguage = mapEmptyString(naturalLanguage);
+        this.naturalLanguage = naturalLanguage;
         this.license = mapEmptyString(license);
         this.author = mapEmptyString(author);
     }
@@ -54,12 +54,12 @@ public class SearchInputMetadataDTO {
         this.keyword = mapEmptyString(keyword);
     }
 
-    public String getNaturalLanguage() {
+    public List<String> getNaturalLanguage() {
         return naturalLanguage;
     }
 
-    public void setNaturalLanguage(String naturalLanguage) {
-        this.naturalLanguage = mapEmptyString(naturalLanguage);
+    public void setNaturalLanguage(List<String> naturalLanguage) {
+        this.naturalLanguage = naturalLanguage;
     }
 
     public String getLicense() {
@@ -96,7 +96,7 @@ public class SearchInputMetadataDTO {
     public String toString() {
         return "programmingLanguage: " + this.programmingLanguage
             + ", keyword: " + this.keyword
-            + ", naturalLanguage: " + this.naturalLanguage
+            + ", naturalLanguage: " + this.naturalLanguage.toString()
             + ", license: " + this.license
             + ", author: " + this.author;
     }
