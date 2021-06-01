@@ -14,10 +14,7 @@ public class SearchInputDTO {
     private List<String> selectedFileFormat;
 
     private int page;
-    /**
-     * the default page size
-     */
-	public static final int PAGE_SIZE = 10;
+    private int pageSize = 10;
 
     /**
      * empty constructor for JSON.
@@ -48,7 +45,7 @@ public class SearchInputDTO {
 
     /**
      * returns the full text query
-     * @return
+     * @return the full text query
      */
     public String getFulltextQuery() {
         return fulltextQuery;
@@ -56,7 +53,7 @@ public class SearchInputDTO {
 
     /**
      * sets the full text query
-     * @param fulltextQuery
+     * @param fulltextQuery the full text query
      */
     public void setFulltextQuery(String fulltextQuery) {
         this.fulltextQuery = fulltextQuery;
@@ -64,7 +61,7 @@ public class SearchInputDTO {
 
     /**
      * returns the meta data
-     * @return
+     * @return  the meta data
      */
     public SearchInputMetadataDTO getMetadata() {
         return metadata;
@@ -79,40 +76,99 @@ public class SearchInputDTO {
 	
 	/**
 	 * returns the selected repository.
-	 * @return
+	 * @return the selected repository
+	 * @deprecated not useful
 	 */
+	@Deprecated
 	public List<String> getSelectedRepository() {
         return selectedRepository;
     }
 
+	/**
+	 * sets the selected repository.
+	 * @param selectedRepository the selected repository
+	 * @deprecated not useful
+	 */
+	@Deprecated
     public void setSelectedRepository(List<String> selectedRepository) {
         this.selectedRepository = selectedRepository;
     }
 
+	/**
+	 * gets the selected university
+	 * @return the selected university
+	 * @deprecated not used
+	 */
+	@Deprecated
     public List<String> getSelectedUniversity() {
         return selectedUniversity;
     }
 
+    
+	/**
+	 * sets the selected university
+	 * @param selectedUniversity the selected university
+	 * @deprecated not used
+	 */
+	@Deprecated
     public void setSelectedUniversity(List<String> selectedUniversity) {
         this.selectedUniversity = selectedUniversity;
     }
 
+	/**
+	 * 
+	 * @return the selected file format
+	 * @deprecated not used
+	 */
+	@Deprecated
     public List<String> getSelectedFileFormat() {
         return selectedFileFormat;
     }
 
+	/**
+	 * 
+	 * sets the selected file format
+	 * @param selectedFileFormat the selected file format
+	 * @deprecated not used
+	 */
+	@Deprecated
     public void setSelectedFileFormat(List<String> selectedFileFormat) {
         this.selectedFileFormat = selectedFileFormat;
     }
 
+	/**
+	 * gets the requested page
+	 * @return the requested page
+	 */
     public int getPage() {
         return page;
     }
 
+    /**
+     * sets the requested page
+     * @param page the requested page
+     */
     public void setPage(int page) {
         this.page = page;
     }
 
+    /**
+	 * @return the page size
+	 */
+	public int getPageSize() {
+		return pageSize;
+	}
+	/**
+	 * @param pageSize the page size to set
+	 */
+	public void setPageSize(int pageSize) {
+		this.pageSize = pageSize;
+	}
+	
+	/**
+	 * just a convenience method.
+	 * @return true, iff metadata has input.
+	 */
     public boolean hasMetadataInput() {
         return this.metadata.hasMetadataInput();
     }
