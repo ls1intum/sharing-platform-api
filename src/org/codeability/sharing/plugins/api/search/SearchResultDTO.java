@@ -1,7 +1,7 @@
 package org.codeability.sharing.plugins.api.search;
 
+import java.time.Instant;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 
@@ -12,6 +12,12 @@ public class SearchResultDTO {
 		String action;
 		String commandName;
 		
+		/**
+		 * information about applicable plugins
+		 * @param plugin the name of the plugin, just informative
+		 * @param action the name of the action, just informative
+		 * @param commandName the name of the command, displayed to the user
+		 */
 		public PluginActionInfo(String plugin, String action, String commandName) {
 			super();
 			this.plugin = plugin;
@@ -77,9 +83,9 @@ public class SearchResultDTO {
     }
 
     /**
-     * clone constructor
+     * clone constructor.
      *
-     * @param toClone
+     * @param toClone source of clone
      */
     public SearchResultDTO(SearchResultDTO toClone) {
         super();
@@ -172,17 +178,17 @@ public class SearchResultDTO {
         private String main_group;
         private String sub_group;
         private String url;
-        private Date last_activity_at;
+        private Instant last_activity_at;
 
         public int getProject_id() {
             return project_id;
         }
 
-        public Date getLast_activity_at() {
+        public Instant getLast_activity_at() {
             return last_activity_at;
         }
 
-        public void setLast_activity_at(Date last_activity_at) {
+        public void setLast_activity_at(Instant last_activity_at) {
             this.last_activity_at = last_activity_at;
         }
 
@@ -313,7 +319,7 @@ public class SearchResultDTO {
         private String filename;
         private String path;
         private String commit_id;
-        private Date indexing_date;
+        private Instant indexing_date;
 
         public String getFilename() {
             return filename;
@@ -339,11 +345,11 @@ public class SearchResultDTO {
             this.commit_id = commit_id;
         }
 
-        public Date getIndexing_date() {
+        public Instant getIndexing_date() {
             return indexing_date;
         }
 
-        public void setIndexing_date(Date indexing_date) {
+        public void setIndexing_date(Instant indexing_date) {
             this.indexing_date = indexing_date;
         }
         

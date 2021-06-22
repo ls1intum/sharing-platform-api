@@ -76,10 +76,18 @@ public class SearchInputMetadataDTO {
         return format;
     }
 
+    /**
+     * sets the format
+     * @param format
+     */
     public void setFormat(String format) {
         this.format = format;
     }
 
+    /**
+     * checks for minimal meta data
+     * @return
+     */
     public boolean hasMetadataInput() {
         return !(programmingLanguage == null
             && keyword == null

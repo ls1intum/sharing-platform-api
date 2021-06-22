@@ -13,12 +13,20 @@ public class SearchRequestDTO {
 	private  SearchInputDTO query;
 	
 	
+	/**
+	 * comfort constructor with selected initialization values
+	 * @param userPrincipal
+	 * @param query
+	 */
 	public SearchRequestDTO(UserPrincipal userPrincipal, SearchInputDTO query) {
 		super();
 		this.userPrincipal = userPrincipal;
 		this.query = query;
 	}
 	
+	/**
+	 * trivial constructor for JSON
+	 */
 	public SearchRequestDTO() {
 		// JSON
 	}
