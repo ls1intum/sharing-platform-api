@@ -5,6 +5,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import org.codeability.sharing.plugins.api.jsonSupport.NoUTCInstantDeserializer;
+import org.codeability.sharing.plugins.api.jsonSupport.UTCInstantSerializer;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+
 public class SearchResultDTO {
 	
 	public static class PluginActionInfo {
@@ -178,6 +184,8 @@ public class SearchResultDTO {
         private String main_group;
         private String sub_group;
         private String url;
+        @JsonDeserialize(converter = NoUTCInstantDeserializer.class)
+        @JsonSerialize(converter = UTCInstantSerializer.class)
         private Instant last_activity_at;
 
         public int getProject_id() {
@@ -319,6 +327,8 @@ public class SearchResultDTO {
         private String filename;
         private String path;
         private String commit_id;
+        @JsonDeserialize(converter = NoUTCInstantDeserializer.class)
+        @JsonSerialize(converter = UTCInstantSerializer.class)
         private Instant indexing_date;
 
         public String getFilename() {
