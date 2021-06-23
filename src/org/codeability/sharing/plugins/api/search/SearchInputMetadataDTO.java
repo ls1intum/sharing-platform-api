@@ -18,6 +18,7 @@ public class SearchInputMetadataDTO {
     private String author;
     private List<UserProvidedMetadataDTO.ExerciseType> types;
     private String format;
+    private String parentId;
 
     /**
      * just for JSON
@@ -196,6 +197,20 @@ public class SearchInputMetadataDTO {
 	 */
 	public void setTypes(List<ExerciseType> types) {
 		this.types = types;
+	}
+
+	/**
+	 * @return the parentId
+	 */
+	public String getParentId() {
+		return parentId;
+	}
+
+	/**
+	 * @param parentId the parentId to set
+	 */
+	public void setParentId(String parentId) {
+		this.parentId = parentId;
 	}
 
 	/**
