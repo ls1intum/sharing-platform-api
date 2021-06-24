@@ -327,6 +327,8 @@ public class SearchResultDTO {
         private String filename;
         private String path;
         private String commit_id;
+        private String parentId;
+        private String[] children;
         @JsonDeserialize(converter = NoUTCInstantDeserializer.class)
         @JsonSerialize(converter = UTCInstantSerializer.class)
         private Instant indexing_date;
@@ -363,7 +365,35 @@ public class SearchResultDTO {
             this.indexing_date = indexing_date;
         }
         
-        @Override
+        /**
+		 * @return the parentId
+		 */
+		public String getParentId() {
+			return parentId;
+		}
+
+		/**
+		 * @param parentId the parentId to set
+		 */
+		public void setParentId(String parentId) {
+			this.parentId = parentId;
+		}
+
+		/**
+		 * @return the children
+		 */
+		public String[] getChildren() {
+			return children;
+		}
+
+		/**
+		 * @param children the children to set
+		 */
+		public void setChildren(String[] children) {
+			this.children = children;
+		}
+
+		@Override
         public final int hashCode() {
             final int prime = 31;
             int result = this.path.hashCode();

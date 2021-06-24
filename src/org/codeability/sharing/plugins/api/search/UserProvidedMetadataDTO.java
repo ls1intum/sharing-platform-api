@@ -51,82 +51,144 @@ public class UserProvidedMetadataDTO {
     private String[] requires;
     private String image;
 
+    /**
+     * returns the identifier
+     * @return
+     */
     public String getIdentifier() {
         return identifier;
     }
 
+    /**
+     * @param identifier identifier 
+     */
     public void setIdentifier(String identifier) {
         this.identifier = identifier;
     }
 
+    
+    /**
+     * @return version
+     */
     public String getVersion() {
         return version;
     }
 
+    /**
+     * @param version version
+     */
     public void setVersion(String version) {
         this.version = version;
     }
 
+    /**
+     * @return type
+     */
     public ExerciseType getType() {
         return type;
     }
 
+    /**
+     * @param type type
+     */
     public void setType(ExerciseType type) {
         this.type = type;
     }
 
+    /**
+     * @return natural languages
+     */
     public String[] getLanguage() {
         return language;
     }
 
+    /**
+     * @param language natural languages
+     */
     public void setLanguage(String[] language) {
         this.language = language;
     }
 
+    /**
+     * @return status
+     */
     public String getStatus() {
         return status;
     }
 
+    /**
+     * @param status status
+     */
     public void setStatus(String status) {
         this.status = status;
     }
 
+    /**
+     * @return education level
+     */
     public String getEducationLevel() {
         return educationLevel;
     }
 
+    /**
+     * @param educationLevel educational level
+     */
     public void setEducationLevel(String educationLevel) {
         this.educationLevel = educationLevel;
     }
 
+    /**
+     * @return audience
+     */
     public String getAudience() {
         return audience;
     }
 
+    /**
+     * @param audience audience
+     */
     public void setAudience(String audience) {
         this.audience = audience;
     }
 
+    /**
+     * @return time required
+     */
     public String getTimeRequired() {
         return timeRequired;
     }
 
+    /**
+     * @param timeRequired time required
+     */
     public void setTimeRequired(String timeRequired) {
         this.timeRequired = timeRequired;
     }
 
+    /**
+     * @return creators
+     */
     public Person[] getCreator() {
         return creator;
     }
 
+    /**
+     * @param creator creators
+     */
     public void setCreator(Person[] creator) {
         this.creator = creator;
     }
 
+    /**
+     * @return publishers
+     */
     public Person[] getPublisher() {
         return publisher;
     }
 
+    /**
+     * @param publisher publishers
+     */
     public void setPublisher(Person[] publisher) {
         this.publisher = publisher;
     }
@@ -390,9 +452,29 @@ public class UserProvidedMetadataDTO {
     }
 
 
+    /**
+     * supported exercise tpyes
+     * @author Michael Breu
+     *
+     */
     @JsonFormat(shape = JsonFormat.Shape.OBJECT)
     public enum ExerciseType {
-        PROGRAMMING_EXERCISE("programming exercise"), EXERCISE("exercise"), COLLECTION("collection"), OTHER("other");
+        /**
+         * programming exercises
+         */
+        PROGRAMMING_EXERCISE("programming exercise"), 
+        /**
+         * (non programming) exercises
+         */
+        EXERCISE("exercise"), 
+        /**
+         * collections of exercises
+         */
+        COLLECTION("collection"), 
+        /**
+         * other stuff
+         */
+        OTHER("other");
 
         ExerciseType(String externalName) {
             this.externalName = externalName;
