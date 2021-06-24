@@ -40,6 +40,22 @@ public class ExerciseId {
 		return path;
 	}
 	
+	/**
+	 * adds an extra path to existing path
+	 * @param path
+	 * @return
+	 */
+	public String extendPath(String extraPath) {
+		if(path == null || path == "")
+			return extraPath;
+		if (extraPath == null || extraPath == "")
+			return path;
+		if (extraPath.startsWith("/"))
+			return "/"+path + extraPath;
+		else
+			return path + "/" + extraPath;
+	}
+	
     protected final static Pattern ExerciseIdPattern = Pattern.compile("(\\d+)(:(.*))?");
 
     public String toString() {
