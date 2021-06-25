@@ -166,6 +166,20 @@ public class UserProvidedMetadataDTO {
     }
 
     /**
+	 * @return the collectionContent
+	 */
+	public String[] getCollectionContent() {
+		return collectionContent;
+	}
+
+	/**
+	 * @param collectionContent the collectionContent to set
+	 */
+	public void setCollectionContent(String[] collectionContent) {
+		this.collectionContent = collectionContent;
+	}
+
+	/**
      * @return creators
      */
     public Person[] getCreator() {
