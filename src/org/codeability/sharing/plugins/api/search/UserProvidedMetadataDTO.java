@@ -28,6 +28,8 @@ public class UserProvidedMetadataDTO {
     private String[] programmingLanguage;
     private String[] language;
     private String status;
+    
+    private PublicVisibility publicVisibility;
 
     private String educationLevel;
 
@@ -325,7 +327,21 @@ public class UserProvidedMetadataDTO {
         return structure;
     }
 
-    public void setStructure(String structure) {
+    /**
+	 * @return the publicVisibility
+	 */
+	public PublicVisibility getPublicVisibility() {
+		return publicVisibility;
+	}
+
+	/**
+	 * @param publicVisibility the publicVisibility to set
+	 */
+	public void setPublicVisibility(PublicVisibility publicVisibility) {
+		this.publicVisibility = publicVisibility;
+	}
+
+	public void setStructure(String structure) {
         this.structure = structure;
     }
 
@@ -461,6 +477,7 @@ public class UserProvidedMetadataDTO {
             && Objects.equals(this.structure, other.structure)
             && Objects.equals(this.timeRequired, other.timeRequired)
             && Objects.equals(this.title, other.title)
+            && Objects.equals(this.publicVisibility, other.publicVisibility)
             && this.type == other.type
             && Objects.equals(this.version, other.version);
     }
@@ -500,6 +517,46 @@ public class UserProvidedMetadataDTO {
         public String getExternalName() {
             return externalName;
         }
+    }
+    
+    public static class PublicVisibility {
+		private String[] except;
+
+		/**
+		 * @return the except
+		 */
+		public String[] getExcept() {
+			return except;
+		}
+
+		/**
+		 * @param except the except to set
+		 */
+		public void setExcept(String[] except) {
+			this.except = except;
+		}
+
+    	@Override
+		public int hashCode() {
+			final int prime = 31;
+			int result = 1;
+			result = prime * result + Arrays.hashCode(except);
+			return result;
+		}
+
+		@Override
+		public boolean equals(Object obj) {
+			if (this == obj)
+				return true;
+			if (obj == null)
+				return false;
+			if (getClass() != obj.getClass())
+				return false;
+			PublicVisibility other = (PublicVisibility) obj;
+			if (!Arrays.equals(except, other.except))
+				return false;
+			return true;
+		}
     }
 
     public static class Person {
