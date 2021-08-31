@@ -1,348 +1,325 @@
 package org.codeability.sharing.plugins.api.search;
 
+import com.fasterxml.jackson.annotation.JsonEnumDefaultValue;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonValue;
-
 import java.util.Arrays;
 import java.util.Objects;
 
 public class UserProvidedMetadataDTO {
-
     public UserProvidedMetadataDTO() {
         // default constructor
     }
 
-    private String metadataVersion; // just for YAML test data reader
-    private String title;
-    private String identifier;
-    private String version;
-    private String structure;
-
-    private String description;
-    private ExerciseType type;
-    private String license;
-    private String[] keyword;
-
-    private String[] format;
-    private String[] programmingLanguage;
-    private String[] language;
-    private String status;
-    
-    private PublicVisibility publicVisibility;
-
-    private String educationLevel;
-
-    @JsonIgnore
+    private String[] assesses;
     private String audience;
-
-    private String timeRequired;
-
-    @JsonIgnore
-    private String[] collectionContent;
-
-    private Person[] creator;
-    private Person[] publisher;
     private Person[] contributor;
-
-    private boolean deprecated;
-
+    private Person[] creator;
+    private String description;
     private String difficulty;
-    private String[] source;
-
-    private String[] requires;
+    private String educationalAlignment;
+    private String educationalFramework;
+    private String[] educationalLevel;
+    private String[] educationalUse;
+    private String format;
+    private String identifier;
+    private InteractivityType interactivityType;
+    private String[] isBasedOn;
     private String image;
+    private String[] keyword;
+    private String[] language;
+    private String learningResourceType;
+    private String license;
+    private String metadataVersion;
+    private String[] programmingLanguage;
+    private Person[] publisher;
+    private String[] requires;
+    private String status;
+    private String structure;
+    private String[] subject;
+    private String[] teaches;
+    private String timeRequired;
+    private String title;
+    private String typicalAgeRange;
+    private String version;
 
-    /**
-     * returns the identifier
-     * @return
-     */
-    public String getIdentifier() {
-        return identifier;
-    }
+    @JsonIgnore private String[] collectionContent;
 
-    /**
-     * @param identifier identifier 
-     */
-    public void setIdentifier(String identifier) {
-        this.identifier = identifier;
-    }
-
-    
-    /**
-     * @return version
-     */
-    public String getVersion() {
-        return version;
-    }
-
-    /**
-     * @param version version
-     */
-    public void setVersion(String version) {
-        this.version = version;
-    }
-
-    /**
-     * @return type
-     */
-    public ExerciseType getType() {
-        return type;
-    }
-
-    /**
-     * @param type type
-     */
-    public void setType(ExerciseType type) {
-        this.type = type;
-    }
-
-    /**
-     * @return natural languages
-     */
-    public String[] getLanguage() {
-        return language;
-    }
-
-    /**
-     * @param language natural languages
-     */
-    public void setLanguage(String[] language) {
-        this.language = language;
-    }
-
-    /**
-     * @return status
-     */
-    public String getStatus() {
-        return status;
-    }
-
-    /**
-     * @param status status
-     */
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
-    /**
-     * @return education level
-     */
-    public String getEducationLevel() {
-        return educationLevel;
-    }
-
-    /**
-     * @param educationLevel educational level
-     */
-    public void setEducationLevel(String educationLevel) {
-        this.educationLevel = educationLevel;
-    }
-
-    /**
-     * @return audience
-     */
-    public String getAudience() {
-        return audience;
-    }
-
-    /**
-     * @param audience audience
-     */
-    public void setAudience(String audience) {
-        this.audience = audience;
-    }
-
-    /**
-     * @return time required
-     */
-    public String getTimeRequired() {
-        return timeRequired;
-    }
-
-    /**
-     * @param timeRequired time required
-     */
-    public void setTimeRequired(String timeRequired) {
-        this.timeRequired = timeRequired;
-    }
-
-    /**
-	 * @return the collectionContent
-	 */
-	public String[] getCollectionContent() {
-		return collectionContent;
-	}
-
-	/**
-	 * @param collectionContent the collectionContent to set
-	 */
-	public void setCollectionContent(String[] collectionContent) {
-		this.collectionContent = collectionContent;
-	}
-
-	/**
-     * @return creators
-     */
-    public Person[] getCreator() {
-        return creator;
-    }
-
-    /**
-     * @param creator creators
-     */
-    public void setCreator(Person[] creator) {
-        this.creator = creator;
-    }
-
-    /**
-     * @return publishers
-     */
-    public Person[] getPublisher() {
-        return publisher;
-    }
-
-    /**
-     * @param publisher publishers
-     */
-    public void setPublisher(Person[] publisher) {
-        this.publisher = publisher;
-    }
-
-    public Person[] getContributor() {
-        return contributor;
-    }
-
-    public void setContributor(Person[] contributor) {
-        this.contributor = contributor;
-    }
-
-    public boolean isDeprecated() {
-        return deprecated;
-    }
-
-    public void setDeprecated(boolean deprecated) {
-        this.deprecated = deprecated;
-    }
-
-    public String getDifficulty() {
-        return difficulty;
-    }
-
-    public void setDifficulty(String difficulty) {
-        this.difficulty = difficulty;
-    }
-
-    public String[] getSource() {
-        return source;
-    }
-
-    public void setSource(String[] source) {
-        this.source = source;
-    }
-
-    public String[] getRequires() {
-        return requires;
-    }
-
-    public void setRequires(String[] requires) {
-        this.requires = requires;
-    }
-
-    public String getImage() {
-        return image;
-    }
-
-    public void setImage(String image) {
-        this.image = image;
-    }
+    private PublicVisibility publicVisibility;
 
     private String repositoryURL;
 
-    public String getMetadataVersion() {
-        return metadataVersion;
+    public String[] getAssesses() {
+        return this.assesses;
     }
 
-    public void setMetadataVersion(String metadataVersion) {
-        this.metadataVersion = metadataVersion;
+    public void setAssesses(final String[] assesses) {
+        this.assesses = assesses;
     }
 
-    public String getTitle() {
-        return title;
+    public String getAudience() {
+        return this.audience;
     }
 
-    public void setTitle(String title) {
-        this.title = title;
+    public void setAudience(final String audience) {
+        this.audience = audience;
+    }
+
+    public Person[] getContributor() {
+        return this.contributor;
+    }
+
+    public void setContributor(final Person[] contributor) {
+        this.contributor = contributor;
+    }
+
+    public Person[] getCreator() {
+        return this.creator;
+    }
+
+    public void setCreator(final Person[] creator) {
+        this.creator = creator;
     }
 
     public String getDescription() {
-        return description;
+        return this.description;
     }
 
-    public void setDescription(String description) {
+    public void setDescription(final String description) {
         this.description = description;
     }
 
-    public String getLicense() {
-        return license;
+    public String getDifficulty() {
+        return this.difficulty;
     }
 
-    public void setLicense(String license) {
-        this.license = license;
+    public void setDifficulty(final String difficulty) {
+        this.difficulty = difficulty;
     }
 
-    public String[] getKeyword() {
-        return keyword;
+    public String getEducationalAlignment() {
+        return this.educationalAlignment;
     }
 
-    public void setKeyword(String[] keyword) {
-        this.keyword = keyword;
+    public void setEducationalAlignment(final String educationalAlignment) {
+        this.educationalAlignment = educationalAlignment;
     }
 
-    public String[] getFormat() {
-        return format;
+    public String getEducationalFramework() {
+        return this.educationalFramework;
     }
 
-    public void setFormat(String[] format) {
+    public void setEducationalFramework(final String educationalFramework) {
+        this.educationalFramework = educationalFramework;
+    }
+
+    public String[] getEducationalLevel() {
+        return this.educationalLevel;
+    }
+
+    public void setEducationalLevel(final String[] educationalLevel) {
+        this.educationalLevel = educationalLevel;
+    }
+
+    public String[] getEducationalUse() {
+        return this.educationalUse;
+    }
+
+    public void setEducationalUse(final String[] educationalUse) {
+        this.educationalUse = educationalUse;
+    }
+
+    public String getFormat() {
+        return this.format;
+    }
+
+    public void setFormat(final String format) {
         this.format = format;
     }
 
-    public String[] getProgrammingLanguage() {
-        return programmingLanguage;
+    public String getIdentifier() {
+        return this.identifier;
     }
 
-    public void setProgrammingLanguage(String[] programmingLanguage) {
+    public void setIdentifier(final String identifier) {
+        this.identifier = identifier;
+    }
+
+    public InteractivityType getInteractivityType() {
+        return this.interactivityType;
+    }
+
+    public void setInteractivityType(final InteractivityType interactivityType) {
+        this.interactivityType = interactivityType;
+    }
+
+    public String[] getIsBasedOn() {
+        return this.isBasedOn;
+    }
+
+    public void setIsBasedOn(final String[] isBasedOn) {
+        this.isBasedOn = isBasedOn;
+    }
+
+    public String getImage() {
+        return this.image;
+    }
+
+    public void setImage(final String image) {
+        this.image = image;
+    }
+
+    public String[] getKeyword() {
+        return this.keyword;
+    }
+
+    public void setKeyword(final String[] keyword) {
+        this.keyword = keyword;
+    }
+
+    public String[] getLanguage() {
+        return this.language;
+    }
+
+    public void setLanguage(final String[] language) {
+        this.language = language;
+    }
+
+    public String getLearningResourceType() {
+        return this.learningResourceType;
+    }
+
+    public void setLearningResourceType(final String learningResourceType) {
+        this.learningResourceType = learningResourceType;
+    }
+
+    public String getLicense() {
+        return this.license;
+    }
+
+    public void setLicense(final String license) {
+        this.license = license;
+    }
+
+    public String getMetadataVersion() {
+        return this.metadataVersion;
+    }
+
+    public void setMetadataVersion(final String metadataVersion) {
+        this.metadataVersion = metadataVersion;
+    }
+
+    public String[] getProgrammingLanguage() {
+        return this.programmingLanguage;
+    }
+
+    public void setProgrammingLanguage(final String[] programmingLanguage) {
         this.programmingLanguage = programmingLanguage;
     }
 
-    public String getRepositoryURL() {
-        return repositoryURL;
+    public Person[] getPublisher() {
+        return this.publisher;
     }
 
-    public void setRepositoryURL(String repositoryURL) {
-        this.repositoryURL = repositoryURL;
+    public void setPublisher(final Person[] publisher) {
+        this.publisher = publisher;
+    }
+
+    public String[] getRequires() {
+        return this.requires;
+    }
+
+    public void setRequires(final String[] requires) {
+        this.requires = requires;
+    }
+
+    public String getStatus() {
+        return this.status;
+    }
+
+    public void setStatus(final String status) {
+        this.status = status;
     }
 
     public String getStructure() {
-        return structure;
+        return this.structure;
     }
 
-    /**
-	 * @return the publicVisibility
-	 */
-	public PublicVisibility getPublicVisibility() {
-		return publicVisibility;
-	}
-
-	/**
-	 * @param publicVisibility the publicVisibility to set
-	 */
-	public void setPublicVisibility(PublicVisibility publicVisibility) {
-		this.publicVisibility = publicVisibility;
-	}
-
-	public void setStructure(String structure) {
+    public void setStructure(final String structure) {
         this.structure = structure;
+    }
+
+    public String[] getSubject() {
+        return this.subject;
+    }
+
+    public void setSubject(final String[] subject) {
+        this.subject = subject;
+    }
+
+    public String[] getTeaches() {
+        return this.teaches;
+    }
+
+    public void setTeaches(final String[] teaches) {
+        this.teaches = teaches;
+    }
+
+    public String getTimeRequired() {
+        return this.timeRequired;
+    }
+
+    public void setTimeRequired(final String timeRequired) {
+        this.timeRequired = timeRequired;
+    }
+
+    public String getTitle() {
+        return this.title;
+    }
+
+    public void setTitle(final String title) {
+        this.title = title;
+    }
+
+    public String getTypicalAgeRange() {
+        return this.typicalAgeRange;
+    }
+
+    public void setTypicalAgeRange(final String typicalAgeRange) {
+        this.typicalAgeRange = typicalAgeRange;
+    }
+
+    public String getVersion() {
+        return this.version;
+    }
+
+    public void setVersion(final String version) {
+        this.version = version;
+    }
+
+    public String[] getCollectionContent() {
+        return this.collectionContent;
+    }
+
+    public void setCollectionContent(final String[] collectionContent) {
+        this.collectionContent = collectionContent;
+    }
+
+    public PublicVisibility getPublicVisibility() {
+        return this.publicVisibility;
+    }
+
+    public void setPublicVisibility(final PublicVisibility publicVisibility) {
+        this.publicVisibility = publicVisibility;
+    }
+
+    public String getRepositoryURL() {
+        return this.repositoryURL;
+    }
+
+    public void setRepositoryURL(final String repositoryURL) {
+        this.repositoryURL = repositoryURL;
     }
 
     /**
@@ -352,95 +329,119 @@ public class UserProvidedMetadataDTO {
      */
     public UserProvidedMetadataDTO(UserProvidedMetadataDTO toClone) {
         super();
-        this.metadataVersion = toClone.metadataVersion;
-        this.title = toClone.title;
-        this.identifier = toClone.identifier;
-        this.version = toClone.version;
-        this.structure = toClone.structure;
-        this.description = toClone.description;
-        this.type = toClone.type;
-        this.license = toClone.license;
-        this.keyword = toClone.keyword;
-        this.format = toClone.format;
-        this.programmingLanguage = toClone.programmingLanguage;
-        this.language = toClone.language;
-        this.status = toClone.status;
-        this.educationLevel = toClone.educationLevel;
+        this.assesses = toClone.assesses;
         this.audience = toClone.audience;
-        this.timeRequired = toClone.timeRequired;
         this.collectionContent = toClone.collectionContent;
-        this.creator = toClone.creator;
-        this.publisher = toClone.publisher;
         this.contributor = toClone.contributor;
-        this.deprecated = toClone.deprecated;
+        this.creator = toClone.creator;
+        this.description = toClone.description;
         this.difficulty = toClone.difficulty;
-        this.source = toClone.source;
-        this.requires = toClone.requires;
+        this.educationalAlignment = toClone.educationalAlignment;
+        this.educationalFramework = toClone.educationalFramework;
+        this.educationalLevel = toClone.educationalLevel;
+        this.educationalUse = toClone.educationalUse;
+        this.format = toClone.format;
+        this.identifier = toClone.identifier;
         this.image = toClone.image;
+        this.interactivityType = toClone.interactivityType;
+        this.isBasedOn = toClone.isBasedOn;
+        this.keyword = toClone.keyword;
+        this.language = toClone.language;
+        this.learningResourceType = toClone.learningResourceType;
+        this.license = toClone.license;
+        this.metadataVersion = toClone.metadataVersion;
+        this.programmingLanguage = toClone.programmingLanguage;
+        this.publisher = toClone.publisher;
+        this.requires = toClone.requires;
+        this.status = toClone.status;
+        this.structure = toClone.structure;
+        this.subject = toClone.subject;
+        this.teaches = toClone.teaches;
+        this.timeRequired = toClone.timeRequired;
+        this.title = toClone.title;
+        this.typicalAgeRange = toClone.typicalAgeRange;
+        this.version = toClone.version;
+
         this.repositoryURL = toClone.repositoryURL;
     }
 
     @Override
     public String toString() {
-        return "UserProvidedMetadataDTO { audience: " + audience
-            + ", collectionContent: " + Arrays.toString(collectionContent)
-            + ", contributor: " + Arrays.toString(contributor)
-            + ", creator: " + Arrays.toString(creator)
-            + ", deprecated: " + deprecated
-            + ", description: " + description
-            + ", difficulty: " + difficulty
-            + ", educationLevel: " + educationLevel
-            + ", format: " + Arrays.toString(format)
-            + ", identifier:" + identifier
-            + ", image: " + image
-            + ", keyword: " + Arrays.toString(keyword)
-            + ", language: " + Arrays.toString(language)
-            + ", license: " + license
-            + ", metadataVersion: " + metadataVersion
-            + ", programmingLanguage: " + Arrays.toString(programmingLanguage)
-            + ", publisher: " + Arrays.toString(publisher)
-            + ", repositoryURL: " + repositoryURL
-            + ", requires: " + Arrays.toString(requires)
-            + ", source: " + Arrays.toString(source)
-            + ", status: " + status
-            + ", structure: " + structure
-            + ", timeRequired: " + timeRequired
-            + ", title: " + title
-            + ", type: " + type
-            + ", version: " + version
-            + " }";
+        return "UserProvidedMetadataDTO { "
+                + "assesses: " + Arrays.toString(assesses)
+                + ", audience: " + audience
+                + ", collectionContent: " + Arrays.toString(collectionContent)
+                + ", contributor: " + Arrays.toString(contributor)
+                + ", creator: " + Arrays.toString(creator)
+                + ", description: " + description
+                + ", difficulty: " + difficulty
+                + ", educationalAlignment: " + educationalAlignment
+                + ", educationalFramework: " + educationalFramework
+                + ", educationalLevel: " + Arrays.toString(educationalLevel)
+                + ", educationalUse: " + Arrays.toString(educationalUse)
+                + ", format: " + format
+                + ", identifier: " + identifier
+                + ", image: " + image
+                + ", interactivityType: " + interactivityType
+                + ", isBasedOn: " + Arrays.toString(isBasedOn)
+                + ", keyword: " + Arrays.toString(keyword)
+                + ", language: " + Arrays.toString(language)
+                + ", learningResourceType: " + learningResourceType
+                + ", license: " + license
+                + ", metadataVersion: " + metadataVersion
+                + ", programmingLanguage: " + Arrays.toString(programmingLanguage)
+                + ", publisher: " + Arrays.toString(publisher)
+                + ", requires: " + Arrays.toString(requires)
+                + ", status: " + status
+                + ", structure: " + structure
+                + ", subject: " + Arrays.toString(subject)
+                + ", teaches: " + Arrays.toString(teaches)
+                + ", timeRequired: " + timeRequired
+                + ", title: " + title
+                + ", typicalAgeRange: " + typicalAgeRange
+                + ", version: " + version + " }"
+                + ", repositoryURL: " + repositoryURL;
     }
 
     @Override
     public final int hashCode() {
         final int prime = 31;
         int result = 1;
+        result = prime * result + Arrays.hashCode(assesses);
         result = prime * result + ((audience == null) ? 0 : audience.hashCode());
         result = prime * result + Arrays.hashCode(collectionContent);
         result = prime * result + Arrays.hashCode(contributor);
         result = prime * result + Arrays.hashCode(creator);
-        result = prime * result + (deprecated ? 1231 : 1237);
         result = prime * result + ((description == null) ? 0 : description.hashCode());
         result = prime * result + ((difficulty == null) ? 0 : difficulty.hashCode());
-        result = prime * result + ((educationLevel == null) ? 0 : educationLevel.hashCode());
-        result = prime * result + Arrays.hashCode(format);
+        result = prime * result + ((educationalAlignment == null) ? 0 : educationalAlignment.hashCode());
+        result = prime * result + ((educationalFramework == null) ? 0 : educationalFramework.hashCode());
+        result = prime * result + Arrays.hashCode(educationalLevel);
+        result = prime * result + Arrays.hashCode(educationalUse);
+        result = prime * result + ((format == null) ? 0 : format.hashCode());
         result = prime * result + ((identifier == null) ? 0 : identifier.hashCode());
         result = prime * result + ((image == null) ? 0 : image.hashCode());
+        result = prime * result + ((interactivityType == null) ? 0 : interactivityType.hashCode());
+        result = prime * result + Arrays.hashCode(isBasedOn);
         result = prime * result + Arrays.hashCode(keyword);
         result = prime * result + Arrays.hashCode(language);
+        result = prime * result + ((learningResourceType == null) ? 0 : learningResourceType.hashCode());
         result = prime * result + ((license == null) ? 0 : license.hashCode());
         result = prime * result + ((metadataVersion == null) ? 0 : metadataVersion.hashCode());
         result = prime * result + Arrays.hashCode(programmingLanguage);
         result = prime * result + Arrays.hashCode(publisher);
-        result = prime * result + ((repositoryURL == null) ? 0 : repositoryURL.hashCode());
         result = prime * result + Arrays.hashCode(requires);
-        result = prime * result + Arrays.hashCode(source);
         result = prime * result + ((status == null) ? 0 : status.hashCode());
         result = prime * result + ((structure == null) ? 0 : structure.hashCode());
+        result = prime * result + Arrays.hashCode(subject);
+        result = prime * result + Arrays.hashCode(teaches);
         result = prime * result + ((timeRequired == null) ? 0 : timeRequired.hashCode());
         result = prime * result + ((title == null) ? 0 : title.hashCode());
-        result = prime * result + ((type == null) ? 0 : type.hashCode());
+        result = prime * result + ((typicalAgeRange == null) ? 0 : typicalAgeRange.hashCode());
         result = prime * result + ((version == null) ? 0 : version.hashCode());
+
+        result = prime * result + ((repositoryURL == null) ? 0 : repositoryURL.hashCode());
+
         result = prime * result + ((publicVisibility == null) ? 0 : publicVisibility.hashCode());
         return result;
     }
@@ -454,110 +455,81 @@ public class UserProvidedMetadataDTO {
             return false;
         }
         UserProvidedMetadataDTO other = (UserProvidedMetadataDTO) obj;
-        return Objects.equals(this.audience, other.audience)
-            && Arrays.equals(this.collectionContent, other.collectionContent)
-            && Arrays.equals(this.contributor, other.contributor)
-            && Arrays.equals(this.creator, other.creator)
-            && this.deprecated == other.deprecated
-            && Objects.equals(this.description, other.description)
-            && Objects.equals(this.difficulty, other.difficulty)
-            && Objects.equals(this.educationLevel, other.educationLevel)
-            && Arrays.equals(this.format, other.format)
-            && Objects.equals(this.identifier, other.identifier)
-            && Objects.equals(this.image, other.image)
-            && Arrays.equals(this.keyword, other.keyword)
-            && Arrays.equals(this.language, other.language)
-            && Objects.equals(this.license, other.license)
-            && Objects.equals(this.metadataVersion, other.metadataVersion)
-            && Arrays.equals(this.programmingLanguage, other.programmingLanguage)
-            && Arrays.equals(this.publisher, other.publisher)
-            && Objects.equals(this.repositoryURL, other.repositoryURL)
-            && Arrays.equals(this.requires, other.requires)
-            && Arrays.equals(this.source, other.source)
-            && Objects.equals(this.status, other.status)
-            && Objects.equals(this.structure, other.structure)
-            && Objects.equals(this.timeRequired, other.timeRequired)
-            && Objects.equals(this.title, other.title)
-            && Objects.equals(this.publicVisibility, other.publicVisibility)
-            && this.type == other.type
-            && Objects.equals(this.version, other.version);
+        return Arrays.equals(this.assesses, other.assesses)
+                && Objects.equals(this.audience, other.audience)
+                && Arrays.equals(this.collectionContent, other.collectionContent)
+                && Arrays.equals(this.contributor, other.contributor)
+                && Arrays.equals(this.creator, other.creator)
+                && Objects.equals(this.description, other.description)
+                && Objects.equals(this.difficulty, other.difficulty)
+                && Objects.equals(this.educationalAlignment, other.educationalAlignment)
+                && Objects.equals(this.educationalFramework, other.educationalFramework)
+                && Arrays.equals(this.educationalLevel, other.educationalLevel)
+                && Arrays.equals(this.educationalUse, other.educationalUse)
+                && Objects.equals(this.format, other.format)
+                && Objects.equals(this.identifier, other.identifier)
+                && Objects.equals(this.image, other.image)
+                && this.interactivityType == other.interactivityType
+                && Arrays.equals(this.isBasedOn, other.isBasedOn)
+                && Arrays.equals(this.keyword, other.keyword)
+                && Arrays.equals(this.language, other.language)
+                && Objects.equals(this.learningResourceType, other.learningResourceType)
+                && Objects.equals(this.license, other.license)
+                && Objects.equals(this.metadataVersion, other.metadataVersion)
+                && Arrays.equals(this.programmingLanguage, other.programmingLanguage)
+                && Arrays.equals(this.publisher, other.publisher)
+                && Arrays.equals(this.requires, other.requires)
+                && Objects.equals(this.status, other.status)
+                && Objects.equals(this.structure, other.structure)
+                && Arrays.equals(this.subject, other.subject)
+                && Arrays.equals(this.teaches, other.teaches)
+                && Objects.equals(this.timeRequired, other.timeRequired)
+                && Objects.equals(this.title, other.title)
+                && Objects.equals(this.typicalAgeRange, other.typicalAgeRange)
+                && Objects.equals(this.version, other.version)
+
+                && Objects.equals(this.repositoryURL, other.repositoryURL)
+
+                && Objects.equals(this.publicVisibility, other.publicVisibility);
     }
 
 
-    /**
-     * supported exercise tpyes
-     * @author Michael Breu
-     *
-     */
-    @JsonFormat(shape = JsonFormat.Shape.OBJECT)
-    public enum ExerciseType {
-        /**
-         * programming exercises
-         */
-        PROGRAMMING_EXERCISE("programming exercise"), 
-        /**
-         * (non programming) exercises
-         */
-        EXERCISE("exercise"), 
-        /**
-         * collections of exercises
-         */
-        COLLECTION("collection"), 
-        /**
-         * other stuff
-         */
-        OTHER("other");
-
-        ExerciseType(String externalName) {
-            this.externalName = externalName;
-        }
-
-        private final String externalName;
-
-        @JsonValue
-        public String getExternalName() {
-            return externalName;
-        }
-    }
-    
     public static class PublicVisibility {
-		private String[] except;
+        private String[] except;
 
-		/**
-		 * @return the except
-		 */
-		public String[] getExcept() {
-			return except;
-		}
+        /**
+         * @return the except
+         */
+        public String[] getExcept() {
+            return except;
+        }
 
-		/**
-		 * @param except the except to set
-		 */
-		public void setExcept(String[] except) {
-			this.except = except;
-		}
+        /**
+         * @param except the except to set
+         */
+        public void setExcept(String[] except) {
+            this.except = except;
+        }
 
-    	@Override
-		public int hashCode() {
-			final int prime = 31;
-			int result = 1;
-			result = prime * result + Arrays.deepHashCode(except);
-			return result;
-		}
+        @Override
+        public int hashCode() {
+            final int prime = 31;
+            int result = 1;
+            result = prime * result + Arrays.deepHashCode(except);
+            return result;
+        }
 
-		@Override
-		public boolean equals(Object obj) {
-			if (this == obj)
-				return true;
-			if (obj == null)
-				return false;
-			if (getClass() != obj.getClass())
-				return false;
-			PublicVisibility other = (PublicVisibility) obj;
-			if (!Arrays.equals(except, other.except))
-				return false;
-			return true;
-		}
+        @Override
+        public boolean equals(Object obj) {
+            if (this == obj)
+                return true;
+            if (obj == null)
+                return false;
+            if (getClass() != obj.getClass())
+                return false;
+            PublicVisibility other = (PublicVisibility) obj;
+            return Arrays.equals(except, other.except);
+        }
     }
 
     public static class Person {
@@ -591,10 +563,8 @@ public class UserProvidedMetadataDTO {
 
         @Override
         public String toString() {
-            return "Person: { name: " + this.name
-                + ", affiliation: " + this.affiliation
-                + ", email: " + this.email
-                + " }";
+            return "Person: { name: " + this.name + ", affiliation: " + this.affiliation
+                + ", email: " + this.email + " }";
         }
 
         @Override
@@ -617,9 +587,26 @@ public class UserProvidedMetadataDTO {
             }
             Person other = (Person) obj;
             return Objects.equals(this.affiliation, other.affiliation)
-                && Objects.equals(this.email, other.email)
-                && Objects.equals(this.name, other.name);
+                && Objects.equals(this.email, other.email) && Objects.equals(this.name, other.name);
         }
     }
+
+    @JsonFormat(shape = JsonFormat.Shape.OBJECT)
+    public enum InteractivityType {
+        ACTIVE("active"),
+        EXPOSITIVE("expositive"),
+        MIXED("mixed"),
+        @JsonEnumDefaultValue UNSPECIFIED("unspecified");
+
+        InteractivityType(final String externalName) {
+            this.externalName = externalName;
+        }
+
+        private final String externalName;
+
+        @JsonValue
+        public String getExternalName() {
+            return this.externalName;
+        }}
 }
 

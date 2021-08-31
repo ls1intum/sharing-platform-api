@@ -3,7 +3,6 @@ package org.codeability.sharing.plugins.api.search;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import org.codeability.sharing.plugins.api.search.UserProvidedMetadataDTO.ExerciseType;
 
 /**
  * transfers the queried meta data 
@@ -16,7 +15,7 @@ public class SearchInputMetadataDTO {
     private List<String> naturalLanguage;
     private String license;
     private String author;
-    private List<UserProvidedMetadataDTO.ExerciseType> types;
+    private String learningResourceType;
     private String format;
     private String parentId;
 
@@ -185,21 +184,15 @@ public class SearchInputMetadataDTO {
         this.author = mapEmptyString(author);
     }
 
+    public String getLearningResourceType() {
+        return learningResourceType;
+    }
+
+    public void setLearningResourceType(final String learningResourceType) {
+        this.learningResourceType = learningResourceType;
+    }
+
     /**
-	 * @return the types
-	 */
-	public List<ExerciseType> getTypes() {
-		return types;
-	}
-
-	/**
-	 * @param types the types to set
-	 */
-	public void setTypes(List<ExerciseType> types) {
-		this.types = types;
-	}
-
-	/**
 	 * @return the parentId
 	 */
 	public String getParentId() {
