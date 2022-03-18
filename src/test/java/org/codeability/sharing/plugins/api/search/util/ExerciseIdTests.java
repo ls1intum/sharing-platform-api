@@ -62,7 +62,7 @@ class ExerciseIdTests {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = { "=", ":path", "3x2", "3x2:/asd", "asdf=asd:30" })
+    @ValueSource(strings = { "=", ":path", "3x2", "3x2:/asd", "asdf=asd:30", "cyc:[123]abd", "[123", "123]", "[aaa]"})
     public void parseCorruptIds(String corruptIds) throws ParseException {
         Assertions.assertThrows(ParseException.class, () -> ExerciseId.fromString(corruptIds));
     }
