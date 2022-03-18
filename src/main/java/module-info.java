@@ -8,4 +8,5 @@ module sharingPluginPlatform {
 	exports org.codeability.sharing.plugins.api.search;
 	requires com.fasterxml.jackson.annotation;
 	requires com.fasterxml.jackson.databind;
+	requires org.apache.commons.lang3;
 }

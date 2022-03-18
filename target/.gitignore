@@ -6,3 +6,5 @@
 /maven-javadoc-plugin-stale-data.txt
 /classes/
 /SharingPluginPlatformAPI-0.0.2-javadoc.jar
+/test-classes/
+/surefire-reports/
