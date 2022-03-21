@@ -2,6 +2,7 @@ package org.codeability.sharing.plugins.api.search.util;
 
 import java.text.ParseException;
 
+import org.codeability.sharing.plugins.api.search.util.ExerciseId;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
