@@ -78,7 +78,7 @@ public class SearchInputMetadataDTO {
 
     /**
      * sets the format
-     * @param format
+     * @param format the format
      */
     public void setFormat(String format) {
         this.format = format;
@@ -86,7 +86,7 @@ public class SearchInputMetadataDTO {
 
     /**
      * checks for minimal meta data
-     * @return
+     * @return the meta data
      */
     public boolean hasMetadataInput() {
         return !(programmingLanguage == null

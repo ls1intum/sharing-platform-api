@@ -58,7 +58,7 @@ public class SearchResultsDTO {
 	/**
 	 * returns the number of all hits.
 	 *
-	 * @return
+	 * @return the hit count
 	 */
 	public long getHitCount() {
 		return hitCount;

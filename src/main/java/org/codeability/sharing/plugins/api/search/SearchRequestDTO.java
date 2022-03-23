@@ -15,8 +15,8 @@ public class SearchRequestDTO {
 	
 	/**
 	 * comfort constructor with selected initialization values
-	 * @param userPrincipal
-	 * @param query
+	 * @param userPrincipal the user principal
+	 * @param query the query
 	 */
 	public SearchRequestDTO(UserPrincipal userPrincipal, SearchInputDTO query) {
 		super();

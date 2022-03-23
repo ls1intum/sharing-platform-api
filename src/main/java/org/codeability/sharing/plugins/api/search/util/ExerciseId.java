@@ -86,6 +86,19 @@ public class ExerciseId {
     	return "["+projectId + "]" + path;
     }
     
+    public boolean isDescendantOf(ExerciseId parent) {
+    	if(parent.gitUrl!=null && !parent.gitUrl.equals(this.gitUrl))
+    		return false;
+    	if(parent.gitUrl==null && this.gitUrl!=null)
+    		return false;
+    	// we are in same repository
+    	if(!StringUtils.equals(parent.projectId, this.projectId))
+    		return false;
+    	if(parent.path == null) return true;
+    	if(this.path == null) return false;
+    	return this.path.startsWith(parent.path);
+    }
+    
     /**
      * parses the external representation of an ExerciseId.
      * @param externalRepresentation

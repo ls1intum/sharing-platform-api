@@ -325,7 +325,7 @@ public class UserProvidedMetadataDTO {
     /**
      * clone constructor
      *
-     * @param toClone
+     * @param toClone the original
      */
     public UserProvidedMetadataDTO(UserProvidedMetadataDTO toClone) {
         super();
