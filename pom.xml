@@ -4,7 +4,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>org.codeability.sharing</groupId>
 	<artifactId>SharingPluginPlatformAPI</artifactId>
-	<version>0.4.0</version>
+	<version>0.4.1</version>
 	<name>SharingPluginPlatformAPI</name>
 	<description>CodeAbility Sharing Plugin Platform API</description>
 	<packaging>jar</packaging>
@@ -50,6 +50,12 @@
 			<version>5.8.2</version>
 			<scope>test</scope>
 		</dependency>
+        <dependency>
+            <groupId>nl.jqno.equalsverifier</groupId>
+            <artifactId>equalsverifier</artifactId>
+            <version>3.14.1</version>
+            <scope>test</scope>
+        </dependency>
 	</dependencies>
 	<distributionManagement>
 		<repository>

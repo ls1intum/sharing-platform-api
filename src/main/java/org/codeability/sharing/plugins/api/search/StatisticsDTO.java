@@ -1,6 +1,7 @@
 package org.codeability.sharing.plugins.api.search;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 /**
  * A DTO for the statistics entity.
@@ -12,23 +13,11 @@ public class StatisticsDTO implements Serializable {
 	 */
     private static final long serialVersionUID = 1L;
 
-    private Long id;
-
     private Integer views;
 
     private Integer downloads;
 
-    private String exerciseID;
-
     Boolean badgeRewarded;
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
 
     public Integer getViews() {
         return views;
@@ -46,14 +35,6 @@ public class StatisticsDTO implements Serializable {
         this.downloads = downloads;
     }
 
-    public String getExerciseID() {
-        return exerciseID;
-    }
-
-    public void setExerciseID(String exerciseID) {
-        this.exerciseID = exerciseID;
-    }
-
     public Boolean getBadgeRewarded() {
         return badgeRewarded;
     }
@@ -63,30 +44,34 @@ public class StatisticsDTO implements Serializable {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof StatisticsDTO)) {
-            return false;
-        }
-
-        return id != null && id.equals(((StatisticsDTO) o).id);
-    }
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		StatisticsDTO other = (StatisticsDTO) obj;
+		return Objects.equals(badgeRewarded, other.badgeRewarded)
+				&& Objects.equals(downloads, other.downloads)
+				&& Objects.equals(views, other.views);
+	}
 
     @Override
-    public int hashCode() {
-        return 31;
-    }
+	public int hashCode() {
+		return Objects.hash(badgeRewarded, downloads, views);
+	}
 
     // prettier-ignore
     @Override
     public String toString() {
         return "StatisticsDTO{" +
-                "id=" + getId() +
                 ", views=" + getViews() +
                 ", downloads=" + getDownloads() +
-                ", exerciseID=" + getExerciseID() +
+				((badgeRewarded != null && badgeRewarded.booleanValue())
+						? ", badge"
+						: "")
+				+
                 "}";
     }
 

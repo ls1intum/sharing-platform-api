@@ -141,6 +141,8 @@ public class SearchResultDTO {
 		result = prime * result + ((file == null) ? 0 : file.hashCode());
 		result = prime * result + ((metadata == null) ? 0 : metadata.hashCode());
 		result = prime * result + ((project == null) ? 0 : project.hashCode());
+		result = prime * result
+				+ ((statistics == null) ? 0 : statistics.hashCode());
 		return result;
 	}
 
@@ -172,6 +174,11 @@ public class SearchResultDTO {
 			if (other.project != null)
 				return false;
 		} else if (!project.equals(other.project))
+			return false;
+		if (statistics == null) {
+			if (other.statistics != null)
+				return false;
+		} else if (!statistics.equals(other.statistics))
 			return false;
 		return true;
 	}
