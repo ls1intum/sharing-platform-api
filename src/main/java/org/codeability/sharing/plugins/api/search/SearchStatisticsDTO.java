@@ -6,7 +6,7 @@ import java.util.Objects;
 /**
  * A DTO for the statistics entity.
  */
-public class StatisticsDTO implements Serializable {
+public class SearchStatisticsDTO implements Serializable {
 
     /**
 	 * serialVersionUID
@@ -51,7 +51,7 @@ public class StatisticsDTO implements Serializable {
 			return false;
 		if (getClass() != obj.getClass())
 			return false;
-		StatisticsDTO other = (StatisticsDTO) obj;
+		SearchStatisticsDTO other = (SearchStatisticsDTO) obj;
 		return Objects.equals(badgeRewarded, other.badgeRewarded)
 				&& Objects.equals(downloads, other.downloads)
 				&& Objects.equals(views, other.views);

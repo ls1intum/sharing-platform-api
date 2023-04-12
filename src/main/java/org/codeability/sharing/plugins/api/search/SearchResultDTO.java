@@ -78,7 +78,7 @@ public class SearchResultDTO {
     private GitProject project;
     private MetadataFile file;
     private UserProvidedMetadataDTO metadata;
-	private StatisticsDTO statistics;
+	private SearchStatisticsDTO searchStatistics;
     
     private String exerciseId;
     
@@ -142,7 +142,9 @@ public class SearchResultDTO {
 		result = prime * result + ((metadata == null) ? 0 : metadata.hashCode());
 		result = prime * result + ((project == null) ? 0 : project.hashCode());
 		result = prime * result
-				+ ((statistics == null) ? 0 : statistics.hashCode());
+				+ ((getSearchStatistics() == null)
+						? 0
+						: getSearchStatistics().hashCode());
 		return result;
 	}
 
@@ -175,10 +177,10 @@ public class SearchResultDTO {
 				return false;
 		} else if (!project.equals(other.project))
 			return false;
-		if (statistics == null) {
-			if (other.statistics != null)
+		if (getSearchStatistics() == null) {
+			if (other.getSearchStatistics() != null)
 				return false;
-		} else if (!statistics.equals(other.statistics))
+		} else if (!getSearchStatistics().equals(other.getSearchStatistics()))
 			return false;
 		return true;
 	}
@@ -331,7 +333,15 @@ public class SearchResultDTO {
 		this.supportedActions = supportedActions;
 	}
 
-    public static class MetadataFile {
+	public SearchStatisticsDTO getSearchStatistics() {
+		return searchStatistics;
+	}
+
+	public void setSearchStatistics(SearchStatisticsDTO searchStatistics) {
+		this.searchStatistics = searchStatistics;
+	}
+
+	public static class MetadataFile {
         private String filename;
         private String path;
         private String commit_id;
@@ -432,11 +442,4 @@ public class SearchResultDTO {
         }
     }
 
-	public StatisticsDTO getStatistics() {
-		return statistics;
-	}
-
-	public void setStatistics(StatisticsDTO statistics) {
-		this.statistics = statistics;
-	}
 }

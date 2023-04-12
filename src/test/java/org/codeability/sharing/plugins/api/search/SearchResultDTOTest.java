@@ -21,7 +21,7 @@ public class SearchResultDTOTest {
 		Assertions.assertEquals(testSR, testSRclone);
 		
         EqualsVerifier
-				.forClass(StatisticsDTO.class)
+				.forClass(SearchStatisticsDTO.class)
 				.usingGetClass()
 				.suppress(Warning.NONFINAL_FIELDS)
 				.verify();
