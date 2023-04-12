@@ -1,5 +1,8 @@
 package org.codeability.sharing.plugins.api.search;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -7,9 +10,6 @@ import java.util.Objects;
 
 import org.codeability.sharing.plugins.api.jsonSupport.NoUTCInstantDeserializer;
 import org.codeability.sharing.plugins.api.jsonSupport.UTCInstantSerializer;
-
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
 public class SearchResultDTO {
 	
@@ -78,6 +78,7 @@ public class SearchResultDTO {
     private GitProject project;
     private MetadataFile file;
     private UserProvidedMetadataDTO metadata;
+	private StatisticsDTO statistics;
     
     private String exerciseId;
     
@@ -423,4 +424,12 @@ public class SearchResultDTO {
                 + " }";
         }
     }
+
+	public StatisticsDTO getStatistics() {
+		return statistics;
+	}
+
+	public void setStatistics(StatisticsDTO statistics) {
+		this.statistics = statistics;
+	}
 }
