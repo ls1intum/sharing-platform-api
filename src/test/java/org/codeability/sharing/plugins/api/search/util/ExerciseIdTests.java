@@ -47,6 +47,33 @@ class ExerciseIdTests {
 		Assertions.assertEquals("https://sharing.codeability-austria.uibk.ac.at/sharing/health-check-tests/collection_tests/collectionstests1[]subDir2/meta.yml", id6.toString());
 	}
 
+	@Test
+	void testGetRoot() throws ParseException {
+		ExerciseId id1 = ExerciseId.fromString("123");
+		Assertions.assertEquals(id1, id1.getRootExerciseId());
+
+		ExerciseId id2 = ExerciseId.fromString("[124]");
+		Assertions.assertEquals(id2, id2.getRootExerciseId());
+
+		ExerciseId id3 = ExerciseId.fromString("[124]subDir/meta.yml");
+		Assertions.assertEquals(id2, id3.getRootExerciseId());
+
+		ExerciseId id4 = ExerciseId.fromString("[124]/subDir2/meta.yml");
+		Assertions.assertEquals(id2, id4.getRootExerciseId());
+
+		ExerciseId id5 = ExerciseId.fromString(
+				"https://sharing.codeability-austria.uibk.ac.at/sharing/health-check-tests/collection_tests/collectionstests1[126]/subDir2/meta.yml");
+		Assertions.assertEquals(new ExerciseId("126", null,
+				"https://sharing.codeability-austria.uibk.ac.at/sharing/health-check-tests/collection_tests/collectionstests1"),
+				id5.getRootExerciseId());
+
+		ExerciseId id6 = ExerciseId.fromString(
+				"https://sharing.codeability-austria.uibk.ac.at/sharing/health-check-tests/collection_tests/collectionstests1[]/subDir2/meta.yml");
+		Assertions.assertEquals(new ExerciseId(null, null,
+				"https://sharing.codeability-austria.uibk.ac.at/sharing/health-check-tests/collection_tests/collectionstests1"),
+				id6.getRootExerciseId());
+	}
+
     @ParameterizedTest
     @ValueSource(strings = { "[3]", "[3]path", "[3]path1/path2" })
     public void parseVariousIds(String externalRepresentation) throws ParseException {
