@@ -350,6 +350,7 @@ public class SearchResultDTO {
         @JsonDeserialize(converter = NoUTCInstantDeserializer.class)
         @JsonSerialize(converter = UTCInstantSerializer.class)
         private Instant indexing_date;
+		private Instant last_activity_at;
 
         public String getFilename() {
             return filename;
@@ -440,6 +441,14 @@ public class SearchResultDTO {
                 + ", indexing_date: " + this.indexing_date
                 + " }";
         }
+
+		public Instant getLast_activity_at() {
+			return last_activity_at;
+		}
+
+		public void setLast_activity_at(Instant last_activity_at) {
+			this.last_activity_at = last_activity_at;
+		}
     }
 
 }
