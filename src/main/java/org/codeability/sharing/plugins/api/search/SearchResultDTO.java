@@ -1,5 +1,6 @@
 package org.codeability.sharing.plugins.api.search;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
@@ -254,11 +255,25 @@ public class SearchResultDTO {
             this.url = url;
         }
 
-        public int getProjectId() {
+		/**
+		 * returns the project_id
+		 * 
+		 * @return the project_id
+		 * @deprecated use getProject_id
+		 */
+		@JsonIgnore
+		@Deprecated
+		public int getProjectId() {
             return project_id;
         }
 
-        public void setProjectId(int project_id) {
+		/**
+		 * sets the project_id
+		 * 
+		 * @deprecated use setProject_id
+		 */
+        @Deprecated
+		public void setProjectId(int project_id) {
             this.project_id = project_id;
         }
 
