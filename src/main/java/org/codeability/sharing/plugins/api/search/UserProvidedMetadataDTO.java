@@ -1,13 +1,32 @@
 package org.codeability.sharing.plugins.api.search;
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue;
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonValue;
+
 import java.util.Arrays;
+import java.util.Date;
 import java.util.Objects;
 
 public class UserProvidedMetadataDTO {
+
+	public class Validity {
+		private Date start;
+		private Date end;
+
+		public Date getStart() {
+			return start;
+		}
+		public void setStart(Date start) {
+			this.start = start;
+		}
+		public Date getEnd() {
+			return end;
+		}
+		public void setEnd(Date end) {
+			this.end = end;
+		}
+	}
     public UserProvidedMetadataDTO() {
         // default constructor
     }
@@ -24,7 +43,7 @@ public class UserProvidedMetadataDTO {
     private String[] educationalUse;
     private String[] format;
     private String identifier;
-    private InteractivityType interactivityType;
+	private String interactivityType;
     private String[] isBasedOn;
     private String image;
     private String[] keyword;
@@ -43,6 +62,7 @@ public class UserProvidedMetadataDTO {
     private String title;
     private String typicalAgeRange;
     private String version;
+	private Validity valid;
 
     @JsonIgnore private String[] collectionContent;
 
@@ -146,11 +166,11 @@ public class UserProvidedMetadataDTO {
         this.identifier = identifier;
     }
 
-    public InteractivityType getInteractivityType() {
+	public String getInteractivityType() {
         return this.interactivityType;
     }
 
-    public void setInteractivityType(final InteractivityType interactivityType) {
+	public void setInteractivityType(final String interactivityType) {
         this.interactivityType = interactivityType;
     }
 
@@ -494,7 +514,16 @@ public class UserProvidedMetadataDTO {
     }
 
 
-    public static class PublicVisibility {
+    public Validity getValid() {
+		return valid;
+	}
+
+	public void setValid(Validity valid) {
+		this.valid = valid;
+	}
+
+
+	public static class PublicVisibility {
         private String[] except;
 
         /**
@@ -591,14 +620,19 @@ public class UserProvidedMetadataDTO {
         }
     }
 
-    @JsonFormat(shape = JsonFormat.Shape.OBJECT)
-    public enum InteractivityType {
+	/**
+	 * @deprecated currently a free text
+	 * @author Micha
+	 *
+	 */
+	@Deprecated
+	public enum InteractivityTypeXXX {
         ACTIVE("active"),
         EXPOSITIVE("expositive"),
         MIXED("mixed"),
         @JsonEnumDefaultValue UNSPECIFIED("unspecified");
 
-        InteractivityType(final String externalName) {
+		InteractivityTypeXXX(final String externalName) {
             this.externalName = externalName;
         }
 
