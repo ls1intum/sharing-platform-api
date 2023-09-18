@@ -489,7 +489,8 @@ public class UserProvidedMetadataDTO {
                 && Arrays.equals(this.format, other.format)
                 && Objects.equals(this.identifier, other.identifier)
                 && Objects.equals(this.image, other.image)
-                && this.interactivityType == other.interactivityType
+				&& Objects.equals(this.interactivityType,
+						other.interactivityType)
                 && Arrays.equals(this.isBasedOn, other.isBasedOn)
                 && Arrays.equals(this.keyword, other.keyword)
                 && Arrays.equals(this.language, other.language)
