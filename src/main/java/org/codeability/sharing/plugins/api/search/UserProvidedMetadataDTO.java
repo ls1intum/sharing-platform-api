@@ -451,6 +451,7 @@ public class UserProvidedMetadataDTO {
         result = prime * result + Arrays.hashCode(programmingLanguage);
         result = prime * result + Arrays.hashCode(publisher);
         result = prime * result + Arrays.hashCode(requires);
+		result = prime * result + ((valid == null) ? 0 : valid.hashCode());
         result = prime * result + ((status == null) ? 0 : status.hashCode());
         result = prime * result + ((structure == null) ? 0 : structure.hashCode());
         result = prime * result + Arrays.hashCode(subject);
@@ -488,6 +489,7 @@ public class UserProvidedMetadataDTO {
                 && Arrays.equals(this.educationalUse, other.educationalUse)
                 && Arrays.equals(this.format, other.format)
                 && Objects.equals(this.identifier, other.identifier)
+				&& Objects.equals(this.valid, other.valid)
                 && Objects.equals(this.image, other.image)
 				&& Objects.equals(this.interactivityType,
 						other.interactivityType)
