@@ -270,6 +270,9 @@ public class SearchResultDTO {
 		/**
 		 * sets the project_id
 		 * 
+		 * @param project_id
+		 *            the project id
+		 * 
 		 * @deprecated use setProject_id
 		 */
         @Deprecated

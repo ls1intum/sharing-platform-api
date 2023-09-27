@@ -10,7 +10,7 @@ import java.util.Objects;
 
 public class UserProvidedMetadataDTO {
 
-	public class Validity {
+	public static class Validity {
 		private Date start;
 		private Date end;
 
