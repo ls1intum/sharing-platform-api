@@ -13,6 +13,8 @@ public class SearchInputDTO {
     private List<String> selectedUniversity;
     private List<String> selectedFileFormat;
 
+	private SearchOrdering ordering = SearchOrdering.getDefault();
+
     private int page;
     private int pageSize = 10;
 
@@ -173,7 +175,15 @@ public class SearchInputDTO {
         return this.metadata.hasMetadataInput();
     }
 
-    @Override
+	public SearchOrdering getOrdering() {
+		return ordering;
+	}
+
+	public void setOrdering(SearchOrdering ordering) {
+		this.ordering = ordering;
+	}
+
+	@Override
 	public String toString() {
 		return "SearchInputDTO [fulltextQuery=" + fulltextQuery + ", selectedRepository=" + selectedRepository + ", selectedUniversity="
 				+ selectedUniversity + ", selectedFileFormat=" + selectedFileFormat + ", page=" + page + ", metadata: {" + metadata + "}]";

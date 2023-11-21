@@ -1,11 +1,14 @@
 package org.codeability.sharing.plugins.api.search;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
 import java.io.Serializable;
 import java.util.Objects;
 
 /**
  * A DTO for the statistics entity.
  */
+@JsonInclude(JsonInclude.Include.ALWAYS)
 public class SearchStatisticsDTO implements Serializable {
 
     /**
