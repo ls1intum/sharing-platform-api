@@ -57,21 +57,31 @@
             <scope>test</scope>
         </dependency>
 	</dependencies>
+
+	<repositories>
+		<repository>
+			<id>sharing-codeability-maven</id>
+			<url>https://sharing-codeability.uibk.ac.at/api/v4/packages/maven</url>
+		</repository>
+	</repositories>
 	<distributionManagement>
 		<repository>
-			<id>target</id>
-			<name>Local target repository, to be promoted to git</name>
-			<url>file://${project.basedir}/target</url>
-			<layout>default</layout>
+			<id>sharing-codeability-maven</id>
+			<url>https://sharing-codeability.uibk.ac.at/api/v4/projects/26/packages/maven</url>
 		</repository>
+		<snapshotRepository>
+			<id>sharing-codeability-maven</id>
+			<url>https://sharing-codeability.uibk.ac.at/api/v4/projects/26/packages/maven</url>
+		</snapshotRepository>
 	</distributionManagement>
+
 	<build>
 		<defaultGoal>package</defaultGoal>
 		<sourceDirectory>src/main/java</sourceDirectory>
 		<plugins>
 			<plugin>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.8.1</version>
+				<version>3.10.1</version>
 				<configuration>
 					<source>11</source>
 					<target>11</target>
@@ -84,14 +94,45 @@
 			</plugin>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-source-plugin</artifactId>
+				<version>3.3.0</version>
+				<executions>
+					<execution>
+						<id>attach-sources</id>
+						<phase>deploy</phase>
+						<goals>
+							<goal>jar-no-fork</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-javadoc-plugin</artifactId>
 				<version>${maven-javadoc-plugin.version}</version>
+				<configuration>
+					<javadocExecutable>${java.home}/bin/javadoc</javadocExecutable>
+				</configuration>
 				<executions>
 					<execution>
 						<id>attach-javadocs</id>
 						<phase>deploy</phase>
 						<goals>
 							<goal>jar</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-deploy-plugin</artifactId>
+				<version>3.1.1</version>
+				<executions>
+					<execution>
+						<id>deploy</id>
+						<phase>deploy</phase>
+						<goals>
+							<goal>deploy</goal>
 						</goals>
 					</execution>
 				</executions>
@@ -121,18 +162,6 @@
 					<includes> <include>${project.build.finalName}.jar</include> </includes> 
 					<filtering>false</filtering> </resource> </resources> </configuration> </execution> 
 					</executions> -->
-			</plugin>
-			<plugin>
-				<artifactId>maven-source-plugin</artifactId>
-				<executions>
-					<execution>
-						<id>attach-sources</id>
-						<phase>deploy</phase>
-						<goals>
-							<goal>jar-no-fork</goal>
-						</goals>
-					</execution>
-				</executions>
 			</plugin>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
