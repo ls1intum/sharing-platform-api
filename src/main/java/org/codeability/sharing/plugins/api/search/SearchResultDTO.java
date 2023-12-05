@@ -1,88 +1,30 @@
 package org.codeability.sharing.plugins.api.search;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import org.codeability.sharing.plugins.api.jsonSupport.NoUTCInstantDeserializer;
+import org.codeability.sharing.plugins.api.jsonSupport.UTCInstantSerializer;
 
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import org.codeability.sharing.plugins.api.jsonSupport.NoUTCInstantDeserializer;
-import org.codeability.sharing.plugins.api.jsonSupport.UTCInstantSerializer;
-
+@JsonInclude(JsonInclude.Include.ALWAYS)
 public class SearchResultDTO {
-	
-	public static class PluginActionInfo {
-		String plugin;
-		String action;
-		String commandName;
-		
-		/**
-		 * information about applicable plugins
-		 * @param plugin the name of the plugin, just informative
-		 * @param action the name of the action, just informative
-		 * @param commandName the name of the command, displayed to the user
-		 */
-		public PluginActionInfo(String plugin, String action, String commandName) {
-			super();
-			this.plugin = plugin;
-			this.action = action;
-			this.commandName = commandName;
-		}
-		
-		public PluginActionInfo() {
-			// JSON
-		}
-		/**
-		 * @return the plugin
-		 */
-		public String getPlugin() {
-			return plugin;
-		}
-		/**
-		 * @param plugin the plugin to set
-		 */
-		public void setPlugin(String plugin) {
-			this.plugin = plugin;
-		}
-		/**
-		 * @return the action
-		 */
-		public String getAction() {
-			return action;
-		}
-		/**
-		 * @param action the action to set
-		 */
-		public void setAction(String action) {
-			this.action = action;
-		}
-		/**
-		 * @return the commandName
-		 */
-		public String getCommandName() {
-			return commandName;
-		}
-		/**
-		 * @param commandName the commandName to set
-		 */
-		public void setCommandName(String commandName) {
-			this.commandName = commandName;
-		}
-		
-		
-	}
 
+	private GitProjectDTO project;
 
-    private GitProject project;
+	public GitProjectDTO getProject() {
+        return project;
+    }
     private MetadataFile file;
     private UserProvidedMetadataDTO metadata;
 	private SearchStatisticsDTO searchStatistics;
-    
+
     private String exerciseId;
-    
+
     private int ranking5;
 	private List<PluginActionInfo> supportedActions = new ArrayList<>(2);
 
@@ -102,13 +44,16 @@ public class SearchResultDTO {
         this.metadata = toClone.metadata;
     }
 
-    public GitProject getProject() {
-        return project;
-    }
-
-    public void setProject(GitProject project) {
+	public void setProject(GitProjectDTO project) {
         this.project = project;
     }
+
+	/**
+	 * @return the exerciseId
+	 */
+    public String getExerciseId() {
+		return exerciseId;
+	}
 
     public MetadataFile getFile() {
         return file;
@@ -186,134 +131,66 @@ public class SearchResultDTO {
 		return true;
 	}
 
-
-
-	public static class GitProject {
-        private int project_id;
-        private String project_name;
-        private String namespace;
-        private String main_group;
-        private String sub_group;
-        private String url;
-        @JsonDeserialize(converter = NoUTCInstantDeserializer.class)
-        @JsonSerialize(converter = UTCInstantSerializer.class)
-        private Instant last_activity_at;
-
-        public int getProject_id() {
-            return project_id;
-        }
-
-        public Instant getLast_activity_at() {
-            return last_activity_at;
-        }
-
-        public void setLast_activity_at(Instant last_activity_at) {
-            this.last_activity_at = last_activity_at;
-        }
-
-        public void setProject_id(int project_id) {
-            this.project_id = project_id;
-        }
-
-        public String getProject_name() {
-            return project_name;
-        }
-
-        public void setProject_name(String project_name) {
-            this.project_name = project_name;
-        }
-
-        public String getNamespace() {
-            return namespace;
-        }
-
-        public void setNamespace(String namespace) {
-            this.namespace = namespace;
-        }
-
-        public String getMain_group() {
-            return main_group;
-        }
-
-        public void setMain_group(String main_group) {
-            this.main_group = main_group;
-        }
-
-        public String getSub_group() {
-            return sub_group;
-        }
-
-        public void setSub_group(String sub_group) {
-            this.sub_group = sub_group;
-        }
-
-        public String getUrl() {
-            return url;
-        }
-
-        public void setUrl(String url) {
-            this.url = url;
-        }
+	@JsonInclude(JsonInclude.Include.ALWAYS)
+	public static class PluginActionInfo {
+		String plugin;
+		String action;
+		String commandName;
 
 		/**
-		 * returns the project_id
-		 * 
-		 * @return the project_id
-		 * @deprecated use getProject_id
+		 * information about applicable plugins
+		 * @param plugin the name of the plugin, just informative
+		 * @param action the name of the action, just informative
+		 * @param commandName the name of the command, displayed to the user
 		 */
-		@JsonIgnore
-		@Deprecated
-		public int getProjectId() {
-            return project_id;
-        }
+		public PluginActionInfo(String plugin, String action, String commandName) {
+			super();
+			this.plugin = plugin;
+			this.action = action;
+			this.commandName = commandName;
+		}
 
+		public PluginActionInfo() {
+			// JSON
+		}
 		/**
-		 * sets the project_id
-		 * 
-		 * @param project_id
-		 *            the project id
-		 * 
-		 * @deprecated use setProject_id
+		 * @return the plugin
 		 */
-        @Deprecated
-		public void setProjectId(int project_id) {
-            this.project_id = project_id;
-        }
+		public String getPlugin() {
+			return plugin;
+		}
+		/**
+		 * @param plugin the plugin to set
+		 */
+		public void setPlugin(String plugin) {
+			this.plugin = plugin;
+		}
+		/**
+		 * @return the action
+		 */
+		public String getAction() {
+			return action;
+		}
+		/**
+		 * @param action the action to set
+		 */
+		public void setAction(String action) {
+			this.action = action;
+		}
+		/**
+		 * @return the commandName
+		 */
+		public String getCommandName() {
+			return commandName;
+		}
+		/**
+		 * @param commandName the commandName to set
+		 */
+		public void setCommandName(String commandName) {
+			this.commandName = commandName;
+		}
 
-        @Override
-        public final int hashCode() {
-            return Integer.hashCode(project_id);
-        }
 
-        @Override
-        public final boolean equals(Object obj) {
-            if (this == obj) {
-                return true;
-            }
-            if (!(obj instanceof GitProject)) {
-                return false;
-            }
-            GitProject other = (GitProject) obj;
-            return this.project_id == other.project_id;
-        }
-
-        @Override
-        public String toString() {
-            return  "Project: { project_id: " + project_id
-                + ", project_name: " + project_name
-                + ", namespace: " + namespace
-                + ", main_group: " + main_group
-                + ", sub_group: " + sub_group
-                + ", url: " + url
-                + " }";
-        }
-    }
-    
-    /**
-	 * @return the exerciseId
-	 */
-    public String getExerciseId() {
-		return exerciseId;
 	}
 
 	/**
@@ -359,6 +236,7 @@ public class SearchResultDTO {
 		this.searchStatistics = searchStatistics;
 	}
 
+	@JsonInclude(JsonInclude.Include.ALWAYS)
 	public static class MetadataFile {
         private String filename;
         private String path;
@@ -401,8 +279,8 @@ public class SearchResultDTO {
         public void setIndexing_date(Instant indexing_date) {
             this.indexing_date = indexing_date;
         }
-        
-        /**
+
+		/**
 		 * @return the parentId
 		 */
 		public String getParentId() {

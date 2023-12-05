@@ -2,12 +2,14 @@ package org.codeability.sharing.plugins.api.search;
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 import java.util.Arrays;
 import java.util.Date;
 import java.util.Objects;
 
+@JsonInclude(JsonInclude.Include.ALWAYS)
 public class UserProvidedMetadataDTO {
 
 	public static class Validity {
