@@ -3,13 +3,14 @@ package org.codeability.sharing.plugins.api.search;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import org.codeability.sharing.plugins.api.jsonSupport.NoUTCInstantDeserializer;
-import org.codeability.sharing.plugins.api.jsonSupport.UTCInstantSerializer;
 
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+
+import org.codeability.sharing.plugins.api.jsonSupport.NoUTCInstantDeserializer;
+import org.codeability.sharing.plugins.api.jsonSupport.UTCInstantSerializer;
 
 @JsonInclude(JsonInclude.Include.ALWAYS)
 public class SearchResultDTO {
@@ -312,7 +313,9 @@ public class SearchResultDTO {
         public final int hashCode() {
             final int prime = 31;
             int result = this.path.hashCode();
-            result = prime * result + this.commit_id.hashCode();
+			result = prime * result + ((this.commit_id == null)
+					? 0
+					: this.commit_id.hashCode());
             return result;
         }
 
