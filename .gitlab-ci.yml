@@ -21,7 +21,7 @@ increase-version-job:
     - mvn install
     - git add pom.xml
     - git commit -m "auto-increment"
-    - git push gitlab_origin HEAD:auto-deployment -o ci.skip
+    - git push gitlab_origin HEAD:master -o ci.skip
 
 deploy-job:
   stage: deploy
