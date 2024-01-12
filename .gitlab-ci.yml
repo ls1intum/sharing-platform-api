@@ -1,0 +1,47 @@
+stages:
+  - build
+  - deploy
+
+increase-version-job: 
+  stage: build
+  image: maven
+  rules: 
+    - if: '$CI_COMMIT_REF_NAME == "master"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: never
+  script: 
+    - git config user.email "ci-pipeline@sharing-codeability.uibk.ac.at"
+    - git config user.name "ci-pipeline"
+    - git remote remove gitlab_origin || true
+    - git remote add gitlab_origin https://oauth2:$ACCESS_TOKEN@sharing-codeability.uibk.ac.at/development/sharing/codeabilitysharingpluginapi.git
+    - OLD_VERSION=$(mvn -q -Dexec.executable=echo -Dexec.args='${project.version}' --non-recursive exec:exec)
+    - LAST_NUMBER=$((${OLD_VERSION##*.}+1))
+    - NEW_VERSION=${OLD_VERSION%.*}.$LAST_NUMBER
+    - sed -i "s/<revision>.*<\/revision>/<revision>$NEW_VERSION<\/revision>/g" pom.xml
+    - mvn install
+    - git add pom.xml
+    - git commit -m "auto-increment"
+    - git push gitlab_origin HEAD:master -o ci.skip
+
+deploy-job:
+  stage: deploy
+  image: maven
+  needs: ["increase-version-job"]
+  rules: 
+    - if: '$CI_COMMIT_REF_NAME == "master"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: never
+  script: 
+    - OLD_VERSION=$(mvn -q -Dexec.executable=echo -Dexec.args='${project.version}' --non-recursive exec:exec)
+    - LAST_NUMBER=$((${OLD_VERSION##*.}+1))
+    - NEW_VERSION=${OLD_VERSION%.*}.$LAST_NUMBER
+    - mvn deploy -s .gitlab-ci-settings.xml -Drevision=$NEW_VERSION
+
+deploy-manually-job: 
+  stage: deploy
+  image: maven
+  rules: 
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+  script: 
+   - mvn deploy -s .gitlab-ci-settings.xml 
+
