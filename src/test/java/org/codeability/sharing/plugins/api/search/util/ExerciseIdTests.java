@@ -1,5 +1,8 @@
 package org.codeability.sharing.plugins.api.search.util;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import java.text.ParseException;
 
 import org.junit.jupiter.api.Assertions;
@@ -81,7 +84,7 @@ class ExerciseIdTests {
     }
 
     @Test
-    public void parseIdsWithTrailingSlashes() throws ParseException {
+	void parseIdsWithTrailingSlashes() throws ParseException {
         Assertions.assertEquals("[30]abc", ExerciseId.fromString("30:/abc").toString());
         Assertions.assertEquals("[30]abc", ExerciseId.fromString("30://abc").toString());
         Assertions.assertEquals("[30]", ExerciseId.fromString("30://").toString());
@@ -93,5 +96,27 @@ class ExerciseIdTests {
     public void parseCorruptIds(String corruptIds) throws ParseException {
         Assertions.assertThrows(ParseException.class, () -> ExerciseId.fromString(corruptIds));
     }
+
+	@ParameterizedTest
+	@ValueSource(strings = {"[123]", "[23]a/b"})
+	void testJSONRepresentationSerialize(String exerciseIdString)
+			throws ParseException, JsonProcessingException {
+
+		ExerciseId id = ExerciseId.fromString(exerciseIdString);
+		ObjectMapper mapper = new ObjectMapper();
+		String jsonString = mapper.writerWithDefaultPrettyPrinter()
+				.writeValueAsString(id);
+		Assertions.assertEquals('"' + exerciseIdString + '"', jsonString);
+	}
+	@ParameterizedTest
+	@ValueSource(strings = {"[123]", "[23]a/b"})
+	void testJSONRepresentationDeserialize(String exerciseIdString)
+			throws ParseException, JsonProcessingException {
+
+		ObjectMapper mapper = new ObjectMapper();
+		ExerciseId readId = mapper.readerFor(ExerciseId.class)
+				.readValue('"' + exerciseIdString + '"');
+		Assertions.assertEquals(exerciseIdString, readId.toString());
+	}
 
 }

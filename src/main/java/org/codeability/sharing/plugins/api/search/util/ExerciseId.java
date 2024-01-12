@@ -1,5 +1,16 @@
 package org.codeability.sharing.plugins.api.search.util;
 
+import com.fasterxml.jackson.core.JsonGenerator;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.SerializerProvider;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.deser.std.StdDeserializer;
+import com.fasterxml.jackson.databind.ser.std.StdSerializer;
+
+import java.io.IOException;
 import java.text.ParseException;
 import java.util.Objects;
 import java.util.regex.MatchResult;
@@ -7,6 +18,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.apache.commons.lang3.StringUtils;
+import org.codeability.sharing.plugins.api.search.util.ExerciseId.ExerciseIdDeserializer;
+import org.codeability.sharing.plugins.api.search.util.ExerciseId.ExerciseIdSerializer;
 
 /**
  * represents an exercise id. Also provides some utility methods to parse and
@@ -15,7 +28,58 @@ import org.apache.commons.lang3.StringUtils;
  * @author Michael Breu
  *
  */
+@JsonSerialize(using = ExerciseIdSerializer.class)
+@JsonDeserialize(using = ExerciseIdDeserializer.class)
 public class ExerciseId {
+
+	public static class ExerciseIdDeserializer
+			extends
+				StdDeserializer<ExerciseId> {
+
+		/**
+		 * serialVersionUID
+		 */
+		private static final long serialVersionUID = 1L;
+
+		protected ExerciseIdDeserializer() {
+			super(ExerciseId.class);
+		}
+
+		@Override
+		public ExerciseId deserialize(JsonParser p, DeserializationContext ctxt)
+				throws IOException {
+			JsonNode node = p.getCodec().readTree(p);
+			String id = node.asText();
+			try {
+				return ExerciseId.fromString(id);
+			} catch (ParseException e) {
+				throw new IllegalArgumentException(
+						"Cannot parse exerciseId " + id);
+			}
+		}
+
+	}
+	public static class ExerciseIdSerializer
+			extends
+				StdSerializer<ExerciseId>
+	{
+
+		/**
+		 * serialVersionUID
+		 */
+		private static final long serialVersionUID = 1L;
+
+		protected ExerciseIdSerializer() {
+			super(ExerciseId.class, true /* ignored dummy */ );
+		}
+
+		@Override
+		public void serialize(ExerciseId value, JsonGenerator gen,
+				SerializerProvider provider) throws IOException {
+			gen.writeString(value.toString());
+		}
+
+	}
 
 	private String projectId; // should be numeric
 	private String path; // a path with slashes (root slash omitted)
