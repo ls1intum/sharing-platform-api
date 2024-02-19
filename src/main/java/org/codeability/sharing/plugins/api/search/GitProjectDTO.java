@@ -4,12 +4,13 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import org.codeability.sharing.plugins.api.jsonSupport.NoUTCInstantDeserializer;
-import org.codeability.sharing.plugins.api.jsonSupport.UTCInstantSerializer;
-import org.gitlab4j.api.models.Visibility;
 
 import java.time.Instant;
 import java.util.List;
+
+import org.codeability.sharing.plugins.api.jsonSupport.NoUTCInstantDeserializer;
+import org.codeability.sharing.plugins.api.jsonSupport.UTCInstantSerializer;
+import org.gitlab4j.api.models.Visibility;
 
 
 @JsonInclude(JsonInclude.Include.ALWAYS)
@@ -21,7 +22,6 @@ public class GitProjectDTO {
     private String sub_group;
     private String url;
 
-    private String notPresent;
     @JsonDeserialize(converter = NoUTCInstantDeserializer.class)
     @JsonSerialize(converter = UTCInstantSerializer.class)
     private Instant last_activity_at;
@@ -34,14 +34,6 @@ public class GitProjectDTO {
     private String description;
     private boolean archived;
     private String commit_id;
-
-    public String getNotPresent() {
-        return notPresent;
-    }
-
-    public void setNotPresent(String notPresent) {
-        this.notPresent = notPresent;
-    }
 
     public int getProject_id() {
         return project_id;
