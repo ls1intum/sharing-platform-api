@@ -35,7 +35,8 @@ deploy-job:
     - OLD_VERSION=$(mvn -q -Dexec.executable=echo -Dexec.args='${project.version}' --non-recursive exec:exec)
     - LAST_NUMBER=$((${OLD_VERSION##*.}+1))
     - NEW_VERSION=${OLD_VERSION%.*}.$LAST_NUMBER
-    - mvn deploy -s .gitlab-ci-settings.xml -Drevision=$NEW_VERSION
+    - sed -i "s/<revision>.*<\/revision>/<revision>$NEW_VERSION<\/revision>/g" pom.xml
+    - mvn deploy -s .gitlab-ci-settings.xml
 
 deploy-manually-job: 
   stage: deploy
