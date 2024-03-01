@@ -247,6 +247,8 @@ public class SearchResultDTO {
         @JsonDeserialize(converter = NoUTCInstantDeserializer.class)
         @JsonSerialize(converter = UTCInstantSerializer.class)
         private Instant indexing_date;
+		@JsonDeserialize(converter = NoUTCInstantDeserializer.class)
+		@JsonSerialize(converter = UTCInstantSerializer.class)
 		private Instant last_activity_at;
 
         public String getFilename() {
