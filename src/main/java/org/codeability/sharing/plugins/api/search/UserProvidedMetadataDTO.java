@@ -35,8 +35,8 @@ public class UserProvidedMetadataDTO {
 
     private String[] assesses;
     private String audience;
-    private Person[] contributor;
-    private Person[] creator;
+    private PersonDTO[] contributor;
+    private PersonDTO[] creator;
     private String description;
     private String difficulty;
     private String educationalAlignment;
@@ -54,7 +54,7 @@ public class UserProvidedMetadataDTO {
     private String license;
     private String metadataVersion;
     private String[] programmingLanguage;
-    private Person[] publisher;
+    private PersonDTO[] publisher;
     private String[] requires;
     private String status;
     private String structure;
@@ -88,19 +88,19 @@ public class UserProvidedMetadataDTO {
         this.audience = audience;
     }
 
-    public Person[] getContributor() {
+    public PersonDTO[] getContributor() {
         return this.contributor;
     }
 
-    public void setContributor(final Person[] contributor) {
+    public void setContributor(final PersonDTO[] contributor) {
         this.contributor = contributor;
     }
 
-    public Person[] getCreator() {
+    public PersonDTO[] getCreator() {
         return this.creator;
     }
 
-    public void setCreator(final Person[] creator) {
+    public void setCreator(final PersonDTO[] creator) {
         this.creator = creator;
     }
 
@@ -240,11 +240,11 @@ public class UserProvidedMetadataDTO {
         this.programmingLanguage = programmingLanguage;
     }
 
-    public Person[] getPublisher() {
+    public PersonDTO[] getPublisher() {
         return this.publisher;
     }
 
-    public void setPublisher(final Person[] publisher) {
+    public void setPublisher(final PersonDTO[] publisher) {
         this.publisher = publisher;
     }
 
@@ -566,66 +566,7 @@ public class UserProvidedMetadataDTO {
         }
     }
 
-    public static class Person {
-        private String name;
-        private String affiliation;
-        private String email;
-
-        public String getName() {
-            return name;
-        }
-
-        public void setName(String name) {
-            this.name = name;
-        }
-
-        public String getAffiliation() {
-            return affiliation;
-        }
-
-        public void setAffiliation(String affiliation) {
-            this.affiliation = affiliation;
-        }
-
-        public String getEmail() {
-            return email;
-        }
-
-        public void setEmail(String email) {
-            this.email = email;
-        }
-
-        @Override
-        public String toString() {
-            return "Person: { name: " + this.name + ", affiliation: " + this.affiliation
-                + ", email: " + this.email + " }";
-        }
-
-        @Override
-        public final int hashCode() {
-            final int prime = 31;
-            int result = 1;
-            result = prime * result + ((affiliation == null) ? 0 : affiliation.hashCode());
-            result = prime * result + ((email == null) ? 0 : email.hashCode());
-            result = prime * result + ((name == null) ? 0 : name.hashCode());
-            return result;
-        }
-
-        @Override
-        public final boolean equals(Object obj) {
-            if (this == obj) {
-                return true;
-            }
-            if (!(obj instanceof Person)) {
-                return false;
-            }
-            Person other = (Person) obj;
-            return Objects.equals(this.affiliation, other.affiliation)
-                && Objects.equals(this.email, other.email) && Objects.equals(this.name, other.name);
-        }
-    }
-
-	/**
+    /**
 	 * @deprecated currently a free text
 	 * @author Micha
 	 *
