@@ -9,7 +9,7 @@
 	<description>CodeAbility Sharing Plugin Platform API</description>
 	<packaging>jar</packaging>
 	<properties>
-		<revision>0.5.0</revision>
+		<revision>0.5.1</revision>
         <java.version>17</java.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<!-- Plugin versions -->
