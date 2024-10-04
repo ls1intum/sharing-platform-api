@@ -1,30 +1,7 @@
-# Sharing Plugin API
+# Sharing Connector API
 
-The CI/CD configuration contains possibilites to automatically release the artifacts.
+Here you finde the source code and  [the packages](https://sharing-codeability.uibk.ac.at/development/sharing/codeabilitysharingpluginapi/-/packages) for the sharing Connector.
 
-Just create a MR to master, merge it, and your new version will be available automatically.
+A tutorial, how to setup and use the Connector Interface can be found [here](https://sharing-codeability.uibk.ac.at/development/sharing/codeability-sharing-platform/-/wikis/Setup/Connector-Interface-Setup).
 
-If you develop a SNAPSHOT version you can trigger a manual CI pipeline from your branch to deploy the developed version
-with the corresponding version to gitlab packages.
-
-For usage see [the packages](https://sharing-codeability.uibk.ac.at/development/sharing/codeabilitysharingpluginapi/-/packages)
-
-For deployment setup `~/.m2/settings.xml` like below and provide a token with package registry access.
-Afterward run `$ mvn deploy` to deploy an artifact to the registry.
-
-```xml
-<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 https://maven.apache.org/xsd/settings-1.0.0.xsd">
-    <servers>
-   		<server>
-      		<id>sharing-codeability-maven</id>
-      		<configuration><httpHeaders>
-                <property>
-                    <name>Private-Token</name>
-                    <value>XXXXX</value>
-                </property>
-            </httpHeaders></configuration>
-    	</server>
-  	</servers>
-</settings>
-```
+Have Fun! 
