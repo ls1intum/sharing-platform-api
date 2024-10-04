@@ -9,7 +9,8 @@
 	<description>CodeAbility Sharing Plugin Platform API</description>
 	<packaging>jar</packaging>
 	<properties>
-		<revision>0.4.17</revision>
+		<revision>0.5.0</revision>
+        <java.version>17</java.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<!-- Plugin versions -->
 		<maven-clean-plugin.version>3.1.0</maven-clean-plugin.version>
@@ -38,23 +39,23 @@
 		<dependency>
 			<groupId>com.fasterxml.jackson.module</groupId>
 			<artifactId>jackson-module-jaxb-annotations</artifactId>
-			<version>2.16.0</version>
+			<version>2.18.0</version>
 		</dependency>
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-lang3</artifactId>
-            <version>3.12.0</version>
+            <version>3.17.0</version>
         </dependency>
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>
 			<artifactId>junit-jupiter</artifactId>
-			<version>5.8.2</version>
+			<version>5.11.1</version>
 			<scope>test</scope>
 		</dependency>
         <dependency>
             <groupId>nl.jqno.equalsverifier</groupId>
             <artifactId>equalsverifier</artifactId>
-            <version>3.14.1</version>
+            <version>3.17</version>
             <scope>test</scope>
         </dependency>
 		<dependency>
