@@ -56,7 +56,7 @@ public class SearchInputMetadataDTO {
      */
     private static List<String> mapEmptyString(List<String> str) {
     	if(str==null) return null;
-    	return str.stream().map(s -> "".equals(s) ? null : s).collect(Collectors.toList());
+    	return str.stream().map(s -> "".equals(s) ? null : s).toList();
     }
 
     /**

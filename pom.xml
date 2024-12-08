@@ -3,14 +3,17 @@
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>org.codeability.sharing</groupId>
-	<artifactId>SharingPluginPlatformAPI</artifactId>
+	<artifactId>
+	SharingPluginPlatformAPI</artifactId>
 	<version>${revision}</version>
-	<name>SharingPluginPlatformAPI</name>
-	<description>CodeAbility Sharing Plugin Platform API</description>
+	<name>
+	SharingPluginPlatformAPI</name>
+	<description>CodeAbility Sharing Plugin
+	Platform API</description>
 	<packaging>jar</packaging>
 	<properties>
 		<revision>0.5.2</revision>
-        <java.version>17</java.version>
+		<java.version>17</java.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<!-- Plugin versions -->
 		<maven-clean-plugin.version>3.1.0</maven-clean-plugin.version>
@@ -34,30 +37,38 @@
 		<properties-maven-plugin.version>1.0.0</properties-maven-plugin.version>
 		<sonar-maven-plugin.version>3.7.0.1746</sonar-maven-plugin.version>
 	</properties>
+	  <licenses>
+		<license>
+			<name>Apache License, Version 2.0</name>
+			<url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>
+			<distribution>repo</distribution>
+		</license>
+	</licenses> 
 	<dependencies>
-		<!-- https://mvnrepository.com/artifact/com.fasterxml.jackson.module/jackson-module-jaxb-annotations -->
+		<!--
+		https://mvnrepository.com/artifact/com.fasterxml.jackson.module/jackson-module-jaxb-annotations -->
 		<dependency>
 			<groupId>com.fasterxml.jackson.module</groupId>
 			<artifactId>jackson-module-jaxb-annotations</artifactId>
 			<version>2.18.0</version>
 		</dependency>
-        <dependency>
-            <groupId>org.apache.commons</groupId>
-            <artifactId>commons-lang3</artifactId>
-            <version>3.17.0</version>
-        </dependency>
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-lang3</artifactId>
+			<version>3.17.0</version>
+		</dependency>
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>
 			<artifactId>junit-jupiter</artifactId>
 			<version>5.11.1</version>
 			<scope>test</scope>
 		</dependency>
-        <dependency>
-            <groupId>nl.jqno.equalsverifier</groupId>
-            <artifactId>equalsverifier</artifactId>
-            <version>3.17</version>
-            <scope>test</scope>
-        </dependency>
+		<dependency>
+			<groupId>nl.jqno.equalsverifier</groupId>
+			<artifactId>equalsverifier</artifactId>
+			<version>3.17</version>
+			<scope>test</scope>
+		</dependency>
 		<dependency>
 			<groupId>org.gitlab4j</groupId>
 			<artifactId>gitlab4j-api</artifactId>
@@ -74,11 +85,13 @@
 	<distributionManagement>
 		<repository>
 			<id>sharing-codeability-maven</id>
-			<url>https://sharing-codeability.uibk.ac.at/api/v4/projects/26/packages/maven</url>
+			<url>
+	https://sharing-codeability.uibk.ac.at/api/v4/projects/26/packages/maven</url>
 		</repository>
 		<snapshotRepository>
 			<id>sharing-codeability-maven</id>
-			<url>https://sharing-codeability.uibk.ac.at/api/v4/projects/26/packages/maven</url>
+			<url>
+	https://sharing-codeability.uibk.ac.at/api/v4/projects/26/packages/maven</url>
 		</snapshotRepository>
 	</distributionManagement>
 
@@ -163,11 +176,15 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-resources-plugin</artifactId>
 				<version>${maven-resources-plugin.version}</version>
-				<!-- unused <executions> <execution> <id>deploy-to-local-directory</id> 
-					<phase>install</phase> <goals> <goal>copy-resources</goal> </goals> <configuration> 
-					<outputDirectory>./target</outputDirectory> <resources> <resource> <directory>${project.build.directory}</directory> 
+				<!-- unused <executions> <execution>
+				<id>deploy-to-local-directory</id> 
+					<phase>install</phase> <goals> <goal>copy-resources</goal> </goals>
+				<configuration> 
+					<outputDirectory>./target</outputDirectory> <resources> <resource>
+				<directory>${project.build.directory}</directory> 
 					<includes> <include>${project.build.finalName}.jar</include> </includes> 
-					<filtering>false</filtering> </resource> </resources> </configuration> </execution> 
+					<filtering>false</filtering> </resource> </resources> </configuration>
+				</execution> 
 					</executions> -->
 			</plugin>
 			<plugin>
@@ -187,4 +204,11 @@
 			</plugin>
 		</plugins>
 	</build>
+	<scm>
+		<url>https://sharing-codeability.uibk.ac.at/development/sharing/codeabilitysharingpluginapi.git</url>
+	</scm>
+	<issueManagement>
+		<url>https://sharing-codeability.uibk.ac.at/development/sharing/codeabilitysharingpluginapi/-/issues</url>
+		<system>Gitlab</system>
+	</issueManagement>
 </project>

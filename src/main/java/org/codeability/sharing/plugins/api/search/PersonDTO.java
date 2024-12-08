@@ -1,9 +1,15 @@
 package org.codeability.sharing.plugins.api.search;
 
+import java.io.Serializable;
 import java.util.Objects;
 
-public class PersonDTO {
-    private String name;
+public class PersonDTO implements Serializable {
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 3651543384681399879L;
+
+	private String name;
     private String affiliation;
     private String email;
 
