@@ -22,6 +22,7 @@ increase-version-job:
     - export GPG_TTY=$(tty)
     - gpg --passphrase $MY_PGP_PASSPHRASE --import $MY_PGP_PRIVATEKEY || true
     - ls -l ~/.gnupg
+    - gpg --list-keys
     - mvn install
     - git add pom.xml
     - git commit -m "auto-increment"
