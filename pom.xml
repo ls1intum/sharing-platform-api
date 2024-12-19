@@ -199,8 +199,8 @@
 							<goal>sign</goal>
 						</goals>
 						<configuration>
-							<keyname>545F91B5062B04A4</keyname>
 <!--
+							<keyname>545F91B5062B04A4</keyname>
 							<keyname>BDE49059A8882A70934C99C7545F91B5062B04A4</keyname>
 -->						</configuration>
 					</execution>
