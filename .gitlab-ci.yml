@@ -20,7 +20,8 @@ increase-version-job:
     - NEW_VERSION=${OLD_VERSION%.*}.$LAST_NUMBER
     - sed -i "s/<revision>.*<\/revision>/<revision>$NEW_VERSION<\/revision>/g" pom.xml
     - export GPG_TTY=$(tty)
-    - strace -o gpg --passphrase $MY_PGP_PASSPHRASE --import $MY_PGP_PRIVATEKEY
+    - gpg --passphrase $MY_PGP_PASSPHRASE --import $MY_PGP_PRIVATEKEY || true
+    - ls -l ~/.gnupg
     - mvn install
     - git add pom.xml
     - git commit -m "auto-increment"
