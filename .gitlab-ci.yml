@@ -39,7 +39,7 @@ deploy-job:
     - NEW_VERSION=${OLD_VERSION%.*}.$LAST_NUMBER
     - sed -i "s/<revision>.*<\/revision>/<revision>$NEW_VERSION<\/revision>/g" pom.xml
     - export GPG_TTY=$(tty)
-    - gpg --passphrase $MY_PGP_PASSPHRASE --import $MY_PGP_PRIVATEKEY
+    - strace -o gpg --passphrase $MY_PGP_PASSPHRASE --import $MY_PGP_PRIVATEKEY
     - mvn deploy -s .gitlab-ci-settings.xml
 
 deploy-manually-job: 
