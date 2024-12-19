@@ -199,7 +199,7 @@
 							<goal>sign</goal>
 						</goals>
 						<configuration>
-							<keyname>Codeability Team &lt;artemis-support-informatik@uibk.ac.at&gt;</keyname>
+							<keyname>BDE49059A8882A70934C99C7545F91B5062B04A4</keyname>
 						</configuration>
 					</execution>
 				</executions>
