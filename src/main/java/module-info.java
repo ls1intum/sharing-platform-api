@@ -10,6 +10,7 @@ module sharingPluginPlatform {
 	
 	requires com.fasterxml.jackson.annotation;
 	requires org.apache.commons.lang3;
-	requires gitlab4j.api;
+	requires transitive gitlab4j.api;
 	requires com.fasterxml.jackson.core;
+	requires com.fasterxml.jackson.databind;
 }
