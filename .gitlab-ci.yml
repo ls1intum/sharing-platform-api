@@ -21,7 +21,7 @@ increase-version-job:
     - sed -i "s/<revision>.*<\/revision>/<revision>$NEW_VERSION<\/revision>/g" pom.xml
     - ls -l $MY_PGP_PRIVATEKEY
     - export GPG_TTY=$(tty)
-    - gpg --passphrase $MY_PGP_PASSPHRASE --import $MY_PGP_PRIVATEKEY || true
+    - gpg --batch --passphrase $MY_PGP_PASSPHRASE --import $MY_PGP_PRIVATEKEY || true
     - ls -l ~/.gnupg
     - gpg --list-keys
     - gpg --list-secret-keys --keyid-format=long
