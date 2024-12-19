@@ -12,7 +12,7 @@
 	Platform API</description>
 	<packaging>jar</packaging>
 	<properties>
-		<revision>0.5.2</revision>
+		<revision>0.5.3</revision>
 		<java.version>17</java.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<!-- Plugin versions -->
