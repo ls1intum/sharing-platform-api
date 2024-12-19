@@ -198,6 +198,9 @@
 						<goals>
 							<goal>sign</goal>
 						</goals>
+						<configuration>
+							<keyname>artemis-support-informatik@uibk.ac.at</keyname>
+						</configuration>
 					</execution>
 				</executions>
 			</plugin>
