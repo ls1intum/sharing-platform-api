@@ -13,5 +13,6 @@ module sharingPluginPlatform {
 	requires transitive gitlab4j.api;
 	requires com.fasterxml.jackson.core;
 	requires com.fasterxml.jackson.databind;
+	requires gitlab4j.models;
 
 }
