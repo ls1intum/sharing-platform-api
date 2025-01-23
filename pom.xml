@@ -12,7 +12,7 @@
 	<url>https://sharing-codeability.uibk.ac.at/</url>
 	<packaging>jar</packaging>
 	<properties>
-		<revision>1.1.0</revision>
+		<revision>1.1.1</revision>
 		<java.version>17</java.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<!-- Plugin versions -->
@@ -72,7 +72,7 @@
 		<dependency>
 			<groupId>org.gitlab4j</groupId>
 			<artifactId>gitlab4j-api</artifactId>
-		    <version>6.0.0-rc.8</version>
+		    <version>5.8.0</version>
 		</dependency>
 	</dependencies>
 
