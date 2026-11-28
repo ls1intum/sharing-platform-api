@@ -17,37 +17,22 @@ import java.util.regex.Pattern;
  * @author Michael Breu
  *
  */
-public class ExerciseId {
-
-	private String projectId; // should be numeric
-	private String path; // a path with slashes (root slash omitted)
-	private String gitUrl; // optional: a url to a git repository
-
-	public ExerciseId() {
-
-	}
+public record ExerciseId(String projectId, String path, String gitUrl) {
 
 	public ExerciseId(String projectId, String path) {
 		this(projectId, path, null);
 	}
 
-	public ExerciseId(String projectId, String path, String gitUrl) {
-		super();
+	public ExerciseId {
 		if (projectId == null && gitUrl == null) {
-			throw new IllegalArgumentException(
-					"project id and gitUrl must not be both null");
+			throw new IllegalArgumentException("project id and gitUrl must not be both null");
 		}
-		if (projectId != null) {
-			this.projectId = projectId.trim();
-			if (projectId.isEmpty() || !projectId.chars().allMatch(Character::isDigit)) {
-				// in theory this test is still to weak.
-				throw new IllegalArgumentException(
-						"project id must be numeric");
-			}
+		if (projectId != null && (projectId.isEmpty() || !projectId.chars().allMatch(Character::isDigit))) {
+			throw new IllegalArgumentException("project id must be numeric");
 		}
 
-		this.path = (isEmpty(path)) ? null : path.trim();
-		this.gitUrl = (isEmpty(gitUrl)) ? null : gitUrl.trim();
+		path = isEmpty(path) ? null : path.trim();
+		gitUrl = isEmpty(gitUrl) ? null : gitUrl.trim();
 	}
 
 	/**
@@ -57,24 +42,6 @@ public class ExerciseId {
 	 */
 	public ExerciseId getRootExerciseId() {
 		return new ExerciseId(projectId, "", gitUrl);
-	}
-
-	/**
-	 * @return the projectId
-	 */
-	public String getProjectId() {
-		return projectId;
-	}
-
-	/**
-	 * @return the path
-	 */
-	public String getPath() {
-		return path;
-	}
-
-	public String getGitUrl() {
-		return gitUrl;
 	}
 
 	/**
@@ -94,11 +61,11 @@ public class ExerciseId {
 			return path + "/" + extraPath;
 	}
 
-	// protected final static Pattern ExerciseIdPattern =
+	// private static final Pattern ExerciseIdPattern =
 	// Pattern.compile("^(http[^[]+)?(\\[(\\d*)\\])?(.+)?$");
-	protected final static Pattern ExerciseIdPattern = Pattern
+	private static final Pattern ExerciseIdPattern = Pattern
 			.compile("^(http[^\\[]+)?(\\[(\\d*)\\])?(.+)?$");
-	protected final static Pattern ExerciseIdPatternOld = Pattern
+	private static final Pattern ExerciseIdPatternOld = Pattern
 			.compile("(\\d+)(:(.*))?");
 
 	@Override
@@ -207,25 +174,6 @@ public class ExerciseId {
 		}
 
 		return new ExerciseId(projectId, path);
-	}
-
-	@Override
-	public int hashCode() {
-		return Objects.hash(gitUrl, path, projectId);
-	}
-
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj)
-			return true;
-		if (obj == null)
-			return false;
-		if (getClass() != obj.getClass())
-			return false;
-		ExerciseId other = (ExerciseId) obj;
-		return Objects.equals(gitUrl, other.gitUrl)
-				&& Objects.equals(path, other.path)
-				&& Objects.equals(projectId, other.projectId);
 	}
 
 }

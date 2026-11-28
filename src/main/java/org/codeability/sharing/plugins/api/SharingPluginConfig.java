@@ -1,110 +1,54 @@
+// Modified for the Sharing Platform API fork.
 package org.codeability.sharing.plugins.api;
 
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+import org.codeability.sharing.plugins.api.internal.Lists;
+
 /**
- * Represents the configuration of a plugin.
- * It provides the actions a plugin supports.
- * @author Michael Breu
+ * Configuration advertised by a plugin to the Sharing Platform.
  *
+ * @param version configuration protocol version
+ * @param pluginName plugin display name
+ * @param actions actions supported by the plugin
+ * @author Michael Breu
  */
-public class SharingPluginConfig {
-	
-	/**
-	 * the actions that a plugin supports. It contains a name, 
-	 * a command name, and
-	 * an importService URL (not a REST URL, but a callback via Browser redirect)
-	 * 
-	 * @author Michael Breu
-	 *
-	 */
-	public static class Action {
-		
-		/**
-		 * the id of this action.
-		 * An arbitrary String, unique for this plugin.
-		 */
-		public String actionId;
-		/**
-		 * the call back for this action (in order to be called back).
-		 * When the action is invoked the call back URL is extended by 
-		 * <ol>
-		 *   <li>the shoppingBasketToken</li>
-		 *   <li>the apiBaseURL for a REST based callback as query parameter</li>
-		 *   <li>the returnURL a URL that should be redirected to, to get back to the original application, as query parameter</li>
-		 * </ol>
-		 * e.g. http://localhost:8081/sharingImport/<b>10e1a1b5-74da-43a9-80eb-67a2b9cd0f93</b>?<b>returnURL=http://localhost:8080</b>&amp;<b>apiBaseURL=http://localhost:8080/api</b>
-		 */
-	    public String actionTransferURL;
-	    /**
-	     * a descriptive name of the action. 
-	     * For presentation to the end user.
-	     * E.g. "Export to Artemis"
-	     */
-	    public String actionName;
-	    /**
-	     * a boolean expression on the exercise meta data to filter the relevant exercises for this action.
-	     * The expression is defined in java expression language (see https://docs.oracle.com/javaee/6/tutorial/doc/gjddd.html).
-	     * 
-	     * e.g. "metadata.type.externalName=='programming exercise"
-	     */
-	    public String filterELExpression;
-	   
-	    /**
-	     * 
-	     * @param actionName the name of the action
-	     * @param actionTransferURL the transfer url, to which the action should forward the browser to
-	     * @param actionId the id of the action
-	     * @param filterELExpression some filter expression in the EL expression language
-	     */
-	    
-	    
-	    public Action(String actionId, String actionTransferURL, String actionName, String filterELExpression) {
-			super();
-			this.actionId = actionId;
-			this.actionName = actionName;
-			this.actionTransferURL = actionTransferURL;
-			this.filterELExpression = filterELExpression;
-		}
+public record SharingPluginConfig(String version, String pluginName, List<Action> actions) {
 
-	    /**
-	     * empty constructor for JSON.
-	     */
-	    public Action() {
-	    	// JSON
-	    }
+    private static final String DEFAULT_VERSION = "0.1";
 
-	}
-	
-	/**
-	 * the version of this plugin config.
-	 */
-	public String version = "0.1";
-	
-	/**
-	 * the name of this plugin.
-	 */
-	public String pluginName;
-	
-	/**
-	 * the list of actions supported by this plugin.
-	 */
-	public Action[] actions;
-
-	/**
-	 * convenience constructor.
-	 * @param pluginName the name of the plugin
-	 * @param actions the list of supported actions
-	 */
-	public SharingPluginConfig(String pluginName, Action[] actions) {
-		super();
-		this.pluginName = pluginName;
-		this.actions = actions;
-	}
-
-	/**
-	 * JSON constructor.
-	 */
-    public SharingPluginConfig() {
-    	// JSON
+    public SharingPluginConfig {
+        actions = Lists.immutableCopy(actions);
     }
 
+    /** Creates a configuration with the default protocol version. */
+    public SharingPluginConfig(String pluginName, List<Action> actions) {
+        this(DEFAULT_VERSION, pluginName, actions);
+    }
+
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    private static SharingPluginConfig fromJson(JsonInput input) {
+        return new SharingPluginConfig(input.version, input.pluginName, input.actions);
+    }
+
+    // The original bean default applies only when the sender omits version.
+    private static final class JsonInput {
+        public String version = DEFAULT_VERSION;
+        public String pluginName;
+        public List<Action> actions;
+    }
+
+    /**
+     * A plugin action advertised to the Sharing Platform. The browser redirect
+     * includes the basket token, the platform's {@code apiBaseURL} and a {@code returnURL}.
+     *
+     * @param actionId plugin-specific action identifier
+     * @param actionTransferURL browser callback to which the platform adds the basket token and callback parameters
+     * @param actionName action name displayed to the user
+     * @param filterELExpression Java Expression Language filter that selects exercises eligible for the action
+     * @author Michael Breu
+     */
+    public record Action(String actionId, String actionTransferURL, String actionName, String filterELExpression) {
+    }
 }

@@ -10,6 +10,7 @@ module sharingPluginPlatform {
     exports org.codeability.sharing.plugins.api.search.util;
     exports org.codeability.sharing.plugins.api.util;
 
+    opens org.codeability.sharing.plugins.api;
     opens org.codeability.sharing.plugins.api.search;
 
     requires com.fasterxml.jackson.annotation;

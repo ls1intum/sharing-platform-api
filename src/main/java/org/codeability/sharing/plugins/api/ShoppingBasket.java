@@ -1,91 +1,41 @@
+// Modified for the Sharing Platform API fork.
 package org.codeability.sharing.plugins.api;
 
+import java.util.List;
+
+import org.codeability.sharing.plugins.api.internal.Lists;
 import org.codeability.sharing.plugins.api.search.SearchResultDTO;
 
 /**
- * represents a collection of exercise items.
- * It is combined with some basic user information, to identify the user by its email.
- * @author Michael Breu
+ * Exercises selected for transfer by a user.
  *
+ * @param userInfo information about the user checking out the basket
+ * @param exerciseInfo selected exercises, in basket position order
+ * @param tokenValidUntil token expiry in milliseconds since the Unix epoch
+ * @author Michael Breu
  */
-public class ShoppingBasket {
-	
-	/**
-	 * the user information
-	 */
-	public UserInfo userInfo;
-	/**
-	 * the list of selected exercises in the basket.
-	 */
-	public SearchResultDTO[] exerciseInfo;
-	
-	/**
-	 * token valid until (msecs since 1.1.1970)
-	 */
-	public long tokenValidUntil;
+public record ShoppingBasket(UserInfo userInfo, List<SearchResultDTO> exerciseInfo, long tokenValidUntil) {
 
-
-	/**
-	 * just a temporary fix, to make constuctor downward compatible.
-	 * Should be fixed in development branch of sharing plattform.
-	 * @param userInfo the user info
-	 * @param exerciseInfo the exercise infos
-	 */
-	@Deprecated
-	public ShoppingBasket(UserInfo userInfo, SearchResultDTO[] exerciseInfo) {
-		super();
-		this.userInfo = userInfo;
-		this.exerciseInfo = exerciseInfo;
-		this.tokenValidUntil  = System.currentTimeMillis() + 60 * 60 * 1000L;
-	}
-
-	/**
-	 * Constructor of the shopping basket
-	 * @param userInfo the user info
-	 * @param exerciseInfo the list of exercises
-	 * @param tokenValidUntil the validity of the basket
-	 */
-	public ShoppingBasket(UserInfo userInfo, SearchResultDTO[] exerciseInfo, long tokenValidUntil) {
-		super();
-		this.userInfo = userInfo;
-		this.exerciseInfo = exerciseInfo;
-		this.tokenValidUntil  = tokenValidUntil;
-	}
+    public ShoppingBasket {
+        exerciseInfo = Lists.immutableCopy(exerciseInfo);
+    }
 
     /**
-     * empty constructor for JSON.
+     * Creates a basket with the legacy one-hour token lifetime.
+     *
+     * @deprecated supply the platform-issued expiry explicitly
      */
-	public ShoppingBasket() {
-		// JSON
-	}
-	
+    @Deprecated
+    public ShoppingBasket(UserInfo userInfo, List<SearchResultDTO> exerciseInfo) {
+        this(userInfo, exerciseInfo, System.currentTimeMillis() + 60 * 60 * 1000L);
+    }
 
-	/**
-	 * infos about the user that invoked this action
-	 * @author Michael Breu
-	 *
-	 */
-	public static class UserInfo {
-		/**
-		 * the email of the user that checked out this shopping basket.
-		 */
-		public String email;
-
-		/**
-		 * convenience constructor.
-		 * @param email the email of the user
-		 */
-		public UserInfo(String email) {
-			super();
-			this.email = email;
-		}
-
-		/**
-		 * JSON constructor.
-		 */
-		public UserInfo() {
-			// JSON
-		}
-	}
-
+    /**
+     * User who checked out the basket.
+     *
+     * @param email identifier supplied by the platform
+     * @author Michael Breu
+     */
+    public record UserInfo(String email) {
+    }
 }
