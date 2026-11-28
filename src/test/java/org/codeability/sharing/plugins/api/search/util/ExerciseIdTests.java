@@ -1,7 +1,5 @@
+// Modified for the Sharing Platform API fork.
 package org.codeability.sharing.plugins.api.search.util;
-
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.text.ParseException;
 
@@ -10,7 +8,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import tools.jackson.databind.json.JsonMapper;
+
 class ExerciseIdTests {
+
+	private static final JsonMapper JSON = JsonMapper.builder().build();
 
 	@Test
 	void testVariousStringRepresentations() throws ParseException {
@@ -100,21 +102,18 @@ class ExerciseIdTests {
 	@ParameterizedTest
 	@ValueSource(strings = {"[123]", "[23]a/b"})
 	void testJSONRepresentationSerialize(String exerciseIdString)
-			throws ParseException, JsonProcessingException {
+			throws ParseException {
 
 		ExerciseId id = ExerciseId.fromString(exerciseIdString);
-		ObjectMapper mapper = new ObjectMapper();
-		String jsonString = mapper.writerWithDefaultPrettyPrinter()
+		String jsonString = JSON.writerWithDefaultPrettyPrinter()
 				.writeValueAsString(id);
 		Assertions.assertEquals('"' + exerciseIdString + '"', jsonString);
 	}
 	@ParameterizedTest
 	@ValueSource(strings = {"[123]", "[23]a/b"})
-	void testJSONRepresentationDeserialize(String exerciseIdString)
-			throws ParseException, JsonProcessingException {
+	void testJSONRepresentationDeserialize(String exerciseIdString) {
 
-		ObjectMapper mapper = new ObjectMapper();
-		ExerciseId readId = mapper.readerFor(ExerciseId.class)
+		ExerciseId readId = JSON.readerFor(ExerciseId.class)
 				.readValue('"' + exerciseIdString + '"');
 		Assertions.assertEquals(exerciseIdString, readId.toString());
 	}

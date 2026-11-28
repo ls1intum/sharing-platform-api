@@ -1,0 +1,20 @@
+{
+  "userPrincipal" : {
+    "name" : "author",
+    "gitLabAccessToken" : "example-token"
+  },
+  "query" : {
+    "fulltextQuery" : "Listen",
+    "metadata" : null,
+    "selectedRepository" : [ "exercises" ],
+    "selectedUniversity" : null,
+    "selectedFileFormat" : null,
+    "ordering" : {
+      "factorBadge" : 100.0,
+      "factorDownloads" : 10.0,
+      "factorViews" : 1.0
+    },
+    "page" : 0,
+    "pageSize" : 10
+  }
+}

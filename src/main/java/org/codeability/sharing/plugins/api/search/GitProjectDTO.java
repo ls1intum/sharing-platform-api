@@ -1,17 +1,13 @@
+// Modified for the Sharing Platform API fork.
 package org.codeability.sharing.plugins.api.search;
 
+import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.annotation.JsonSetter;
 
 import java.time.Instant;
 import java.util.List;
-
-import org.codeability.sharing.plugins.api.jsonSupport.NoUTCInstantDeserializer;
-import org.codeability.sharing.plugins.api.jsonSupport.UTCInstantSerializer;
-import org.gitlab4j.api.models.Visibility;
-
 
 @JsonInclude(JsonInclude.Include.ALWAYS)
 public class GitProjectDTO {
@@ -21,11 +17,8 @@ public class GitProjectDTO {
     private String main_group;
     private String sub_group;
     private String url;
-
-    @JsonDeserialize(converter = NoUTCInstantDeserializer.class)
-    @JsonSerialize(converter = UTCInstantSerializer.class)
     private Instant last_activity_at;
-    private Visibility visibility;
+    private ProjectVisibility visibility;
     private List<String> users;
     private List<String> groups;
     private int star_count;
@@ -43,12 +36,24 @@ public class GitProjectDTO {
         this.project_id = project_id;
     }
 
+    @JsonIgnore
     public Instant getLast_activity_at() {
         return last_activity_at;
     }
 
+    @JsonIgnore
     public void setLast_activity_at(Instant last_activity_at) {
         this.last_activity_at = last_activity_at;
+    }
+
+    @JsonGetter("last_activity_at")
+    String lastActivityOnWire() {
+        return WireTimestamp.format(last_activity_at);
+    }
+
+    @JsonSetter("last_activity_at")
+    void lastActivityFromWire(Object value) {
+        last_activity_at = WireTimestamp.parse(value);
     }
 
     public String getProject_name() {
@@ -92,11 +97,11 @@ public class GitProjectDTO {
     }
 
     @SuppressWarnings({"unused", "PMD.AvoidDuplicateLiterals"})
-    public Visibility getVisibility() {
+    public ProjectVisibility getVisibility() {
         return visibility;
     }
 
-    public void setVisibility(Visibility visibility) {
+    public void setVisibility(ProjectVisibility visibility) {
         this.visibility = visibility;
     }
 

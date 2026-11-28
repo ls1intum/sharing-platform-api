@@ -1,16 +1,15 @@
+// Modified for the Sharing Platform API fork.
 package org.codeability.sharing.plugins.api.search;
 
+import com.fasterxml.jackson.annotation.JsonGetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.annotation.JsonSetter;
 
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-
-import org.codeability.sharing.plugins.api.jsonSupport.NoUTCInstantDeserializer;
-import org.codeability.sharing.plugins.api.jsonSupport.UTCInstantSerializer;
 
 @JsonInclude(JsonInclude.Include.ALWAYS)
 public class SearchResultDTO {
@@ -244,11 +243,7 @@ public class SearchResultDTO {
         private String commit_id;
         private String parentId;
         private String[] children;
-        @JsonDeserialize(converter = NoUTCInstantDeserializer.class)
-        @JsonSerialize(converter = UTCInstantSerializer.class)
         private Instant indexing_date;
-		@JsonDeserialize(converter = NoUTCInstantDeserializer.class)
-		@JsonSerialize(converter = UTCInstantSerializer.class)
 		private Instant last_activity_at;
 
         public String getFilename() {
@@ -275,12 +270,24 @@ public class SearchResultDTO {
             this.commit_id = commit_id;
         }
 
+        @JsonIgnore
         public Instant getIndexing_date() {
             return indexing_date;
         }
 
+        @JsonIgnore
         public void setIndexing_date(Instant indexing_date) {
             this.indexing_date = indexing_date;
+        }
+
+        @JsonGetter("indexing_date")
+        String indexingDateOnWire() {
+            return WireTimestamp.format(indexing_date);
+        }
+
+        @JsonSetter("indexing_date")
+        void indexingDateFromWire(Object value) {
+            indexing_date = WireTimestamp.parse(value);
         }
 
 		/**
@@ -343,12 +350,24 @@ public class SearchResultDTO {
                 + " }";
         }
 
+		@JsonIgnore
 		public Instant getLast_activity_at() {
 			return last_activity_at;
 		}
 
+		@JsonIgnore
 		public void setLast_activity_at(Instant last_activity_at) {
 			this.last_activity_at = last_activity_at;
+		}
+
+		@JsonGetter("last_activity_at")
+		String lastActivityOnWire() {
+		    return WireTimestamp.format(last_activity_at);
+		}
+
+		@JsonSetter("last_activity_at")
+		void lastActivityFromWire(Object value) {
+		    last_activity_at = WireTimestamp.parse(value);
 		}
     }
 

@@ -1,0 +1,122 @@
+openapi: 3.1.0
+info:
+  title: CodeAbility Sharing Platform connector
+  version: '0.1'
+  description: Platform endpoints used by Artemis for the connector handshake and shopping basket import.
+externalDocs:
+  url: https://sharing-codeability.uibk.ac.at/development/sharing/codeability-sharing-platform/-/wikis/Integration/Connector-Interface
+servers:
+  - url: /api/pluginIF/v0.1
+paths:
+  /reInitialize:
+    get:
+      operationId: reinitialize
+      parameters:
+        - name: apiKey
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Whether reinitialization succeeded.
+          content:
+            application/json:
+              schema:
+                type: boolean
+  /basket/{basketToken}:
+    parameters:
+      - $ref: '#/components/parameters/BasketToken'
+    get:
+      operationId: getBasket
+      responses:
+        '200':
+          description: Basket metadata and selected exercises. An unknown or expired token can return an empty body.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShoppingBasket'
+        default:
+          description: Platform error.
+  /basket/{basketToken}/repository/{exerciseId}:
+    parameters:
+      - $ref: '#/components/parameters/BasketToken'
+      - name: exerciseId
+        in: path
+        required: true
+        description: Zero-based position in the basket.
+        schema:
+          type: integer
+          minimum: 0
+    get:
+      operationId: getRepositoryZip
+      parameters:
+        - name: format
+          in: query
+          required: true
+          description: Exercise archive format. Artemis requests artemis.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Exercise ZIP archive.
+          content:
+            application/octet-stream: {}
+        '422':
+          description: The platform could not prepare the archive.
+        default:
+          description: Platform error.
+components:
+  parameters:
+    BasketToken:
+      name: basketToken
+      in: path
+      required: true
+      description: Opaque token issued by the platform.
+      schema:
+        type: string
+  schemas:
+    ShoppingBasket:
+      type: object
+      properties:
+        userInfo:
+          type: [object, 'null']
+          properties:
+            email:
+              type: [string, 'null']
+        exerciseInfo:
+          type: [array, 'null']
+          items:
+            oneOf:
+              - $ref: '#/components/schemas/SearchResult'
+              - type: 'null'
+        tokenValidUntil:
+          type: integer
+          format: int64
+          description: Expiry in milliseconds since the Unix epoch.
+    SearchResult:
+      type: object
+      properties:
+        exerciseId:
+          type: [string, 'null']
+        project:
+          type: [object, 'null']
+          properties:
+            project_id:
+              type: integer
+            project_name:
+              type: [string, 'null']
+            last_activity_at:
+              type: [string, 'null']
+              format: date-time
+            visibility:
+              enum: [private, public, internal, null]
+        file:
+          type: [object, 'null']
+          properties:
+            indexing_date:
+              type: [string, 'null']
+              format: date-time
+            last_activity_at:
+              type: [string, 'null']
+              format: date-time

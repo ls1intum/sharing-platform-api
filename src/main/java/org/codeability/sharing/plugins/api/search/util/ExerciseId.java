@@ -1,25 +1,14 @@
+// Modified for the Sharing Platform API fork.
 package org.codeability.sharing.plugins.api.search.util;
 
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.SerializerProvider;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.fasterxml.jackson.databind.deser.std.StdDeserializer;
-import com.fasterxml.jackson.databind.ser.std.StdSerializer;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonValue;
 
-import java.io.IOException;
 import java.text.ParseException;
 import java.util.Objects;
 import java.util.regex.MatchResult;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
-import org.apache.commons.lang3.StringUtils;
-import org.codeability.sharing.plugins.api.search.util.ExerciseId.ExerciseIdDeserializer;
-import org.codeability.sharing.plugins.api.search.util.ExerciseId.ExerciseIdSerializer;
 
 /**
  * represents an exercise id. Also provides some utility methods to parse and
@@ -28,58 +17,7 @@ import org.codeability.sharing.plugins.api.search.util.ExerciseId.ExerciseIdSeri
  * @author Michael Breu
  *
  */
-@JsonSerialize(using = ExerciseIdSerializer.class)
-@JsonDeserialize(using = ExerciseIdDeserializer.class)
 public class ExerciseId {
-
-	public static class ExerciseIdDeserializer
-			extends
-				StdDeserializer<ExerciseId> {
-
-		/**
-		 * serialVersionUID
-		 */
-		private static final long serialVersionUID = 1L;
-
-		protected ExerciseIdDeserializer() {
-			super(ExerciseId.class);
-		}
-
-		@Override
-		public ExerciseId deserialize(JsonParser p, DeserializationContext ctxt)
-				throws IOException {
-			JsonNode node = p.getCodec().readTree(p);
-			String id = node.asText();
-			try {
-				return ExerciseId.fromString(id);
-			} catch (ParseException e) {
-				throw new IllegalArgumentException(
-						"Cannot parse exerciseId " + id);
-			}
-		}
-
-	}
-	public static class ExerciseIdSerializer
-			extends
-				StdSerializer<ExerciseId>
-	{
-
-		/**
-		 * serialVersionUID
-		 */
-		private static final long serialVersionUID = 1L;
-
-		protected ExerciseIdSerializer() {
-			super(ExerciseId.class, true /* ignored dummy */ );
-		}
-
-		@Override
-		public void serialize(ExerciseId value, JsonGenerator gen,
-				SerializerProvider provider) throws IOException {
-			gen.writeString(value.toString());
-		}
-
-	}
 
 	private String projectId; // should be numeric
 	private String path; // a path with slashes (root slash omitted)
@@ -101,15 +39,15 @@ public class ExerciseId {
 		}
 		if (projectId != null) {
 			this.projectId = projectId.trim();
-			if (!StringUtils.isNumeric(projectId)) {
+			if (projectId.isEmpty() || !projectId.chars().allMatch(Character::isDigit)) {
 				// in theory this test is still to weak.
 				throw new IllegalArgumentException(
 						"project id must be numeric");
 			}
 		}
 
-		this.path = (StringUtils.isEmpty(path)) ? null : path.trim();
-		this.gitUrl = (StringUtils.isEmpty(gitUrl)) ? null : gitUrl.trim();
+		this.path = (isEmpty(path)) ? null : path.trim();
+		this.gitUrl = (isEmpty(gitUrl)) ? null : gitUrl.trim();
 	}
 
 	/**
@@ -142,13 +80,13 @@ public class ExerciseId {
 	/**
 	 * adds an extra path to existing path
 	 * 
-	 * @param path
-	 * @return
+	 * @param extraPath path to append
+	 * @return the extended path
 	 */
 	public String extendPath(String extraPath) {
-		if (path == null || path == "")
+		if (isEmpty(path))
 			return extraPath;
-		if (extraPath == null || extraPath == "")
+		if (isEmpty(extraPath))
 			return path;
 		if (extraPath.startsWith("/"))
 			return "/" + path + extraPath;
@@ -164,14 +102,15 @@ public class ExerciseId {
 			.compile("(\\d+)(:(.*))?");
 
 	@Override
+	@JsonValue
 	public String toString() {
-		if (!StringUtils.isEmpty(gitUrl)) {
-			if (StringUtils.isEmpty(path))
+		if (!isEmpty(gitUrl)) {
+			if (isEmpty(path))
 				return gitUrl;
 			else
 				return gitUrl + "[]" + path;
 		}
-		if (StringUtils.isEmpty(path))
+		if (isEmpty(path))
 			return "[" + projectId + "]";
 		return "[" + projectId + "]" + path;
 	}
@@ -182,13 +121,35 @@ public class ExerciseId {
 		if (parent.gitUrl == null && this.gitUrl != null)
 			return false;
 		// we are in same repository
-		if (!StringUtils.equals(parent.projectId, this.projectId))
+		if (!Objects.equals(parent.projectId, this.projectId))
 			return false;
 		if (parent.path == null)
 			return true;
 		if (this.path == null)
 			return false;
 		return this.path.startsWith(parent.path);
+	}
+
+	private static boolean isEmpty(String value) {
+		return value == null || value.isEmpty();
+	}
+
+	/**
+	 * Reads the scalar JSON representation, including legacy numeric project IDs.
+	 *
+	 * @param value the JSON string or number
+	 * @return the parsed exercise ID
+	 * @throws ParseException if the value is not an exercise ID
+	 */
+	@JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+	public static ExerciseId fromWireValue(Object value) throws ParseException {
+		if (value == null) {
+			return null;
+		}
+		if (value instanceof String || value instanceof Number) {
+			return fromString(value.toString());
+		}
+		throw new ParseException("Expected an exercise ID string or number", 0);
 	}
 
 	/**
