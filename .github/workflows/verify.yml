@@ -44,6 +44,8 @@ jobs:
           chmod +x "$RUNNER_TEMP/osv-scanner"
           "$RUNNER_TEMP/osv-scanner" scan source --all-vulns \
             -L target/bom.json --format json --output-file target/osv-report.json
+      - name: Stage the OpenAPI description
+        run: cp docs/openapi.yaml target/sharing-platform-openapi.yaml
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
@@ -52,4 +54,5 @@ jobs:
             target/*.jar
             target/bom.json
             target/osv-report.json
+            target/sharing-platform-openapi.yaml
           if-no-files-found: error

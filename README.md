@@ -17,7 +17,7 @@ Use JDK 25 or later. The Maven wrapper requires an unzip utility on Unix. CI use
 ./mvnw -B install
 ```
 
-The build emits the main, source, and Javadoc JARs and a CycloneDX production SBOM in `target/`. The install command makes the candidate available to local consumers through their Maven local repository.
+The build emits the main, source, and Javadoc JARs and a CycloneDX production SBOM in `target/`. GitHub CI includes the OpenAPI file alongside the archives. The install command makes the candidate available to local consumers through their Maven local repository.
 
 The planned Maven Central coordinates are `de.tum.cit.aet:sharing-platform-api:2.0.0`. Use a local install until the release is published.
 
@@ -31,7 +31,7 @@ The planned Maven Central coordinates are `de.tum.cit.aet:sharing-platform-api:2
 
 ## Architecture and compatibility
 
-- **REST wire protocol.** The contract retains the 1.2.1 JSON field names, defaults, null handling, visibility strings, timestamp representation, checksum inputs, and URL and token conventions. The [OpenAPI description](src/main/resources/META-INF/sharing-platform/openapi.yaml) documents the platform endpoints Artemis uses to reinitialize the connector and fetch basket metadata and archives. The older search request still has a `gitLabAccessToken` string field because the platform reads that JSON property.
+- **REST wire protocol.** The contract retains the 1.2.1 JSON field names, defaults, null handling, visibility strings, timestamp representation, checksum inputs, and URL and token conventions. The [OpenAPI description](docs/openapi.yaml) documents the platform endpoints Artemis uses to reinitialize the connector and fetch basket metadata and archives. The older search request still has a `gitLabAccessToken` string field because the platform reads that JSON property.
 - **Java source API.** Existing packages, DTO constructors and setters are retained wherever practical. The visibility accessors now take and return `org.codeability.sharing.plugins.api.search.ProjectVisibility`. The old Jackson converter and serializer classes have been removed. The mutable bean DTOs retain their caller-facing construction and update patterns.
 - **Java binary API.** The changed visibility method descriptors and removed helper classes require a major release. Recompile applications that call the visibility accessors, and migrate any direct uses of the removed serializers. The JPMS module name is still `sharingPluginPlatform`. Java 25 is the minimum supported runtime, up from the Java 11 class-file target of 1.2.1.
 - **Platform-side mapping.** The existing platform can keep running with 1.2.1. If the platform upgrades its own Java dependency, map its internal project visibility at the REST boundary using `ProjectVisibility.fromWireValue(...)` and pass through a null value when visibility is absent. The current mapping is in the upstream platform’s `GitlabEventService.mapProject`. Confirm the platform’s own Java upgrade with its maintainers.
