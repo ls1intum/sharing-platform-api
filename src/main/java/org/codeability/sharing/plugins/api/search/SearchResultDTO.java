@@ -10,7 +10,6 @@ import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import org.codeability.sharing.plugins.api.internal.Lists;
 
 /** An exercise hit with its repository, metadata and applicable actions. */
 @JsonInclude(JsonInclude.Include.ALWAYS)
@@ -24,7 +23,7 @@ public record SearchResultDTO(
         List<PluginActionInfo> supportedActions) {
 
     public SearchResultDTO {
-        supportedActions = Lists.immutableCopy(supportedActions);
+        supportedActions = supportedActions == null ? null : supportedActions.stream().toList();
     }
 
     /**
@@ -37,8 +36,8 @@ public record SearchResultDTO(
     }
 
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-    private static SearchResultDTO fromJson(JsonInput input) {
-        return new SearchResultDTO(input.project, input.file, input.metadata, input.searchStatistics, input.exerciseId,
+    private SearchResultDTO(JsonInput input) {
+        this(input.project, input.file, input.metadata, input.searchStatistics, input.exerciseId,
                 input.ranking5, input.supportedActions);
     }
 
@@ -85,11 +84,11 @@ public record SearchResultDTO(
             @JsonIgnore Instant lastActivityAt) {
 
         public MetadataFile {
-            children = Lists.immutableCopy(children);
+            children = children == null ? null : children.stream().toList();
         }
 
         @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
-        private static MetadataFile fromJson(
+        private MetadataFile(
                 @JsonProperty("filename") String filename,
                 @JsonProperty("path") String path,
                 @JsonProperty("commit_id") String commitId,
@@ -97,7 +96,7 @@ public record SearchResultDTO(
                 @JsonProperty("children") List<String> children,
                 @JsonProperty("indexing_date") Object indexingDate,
                 @JsonProperty("last_activity_at") Object lastActivityAt) {
-            return new MetadataFile(filename, path, commitId, parentId, children,
+            this(filename, path, commitId, parentId, children,
                     WireTimestamp.parse(indexingDate), WireTimestamp.parse(lastActivityAt));
         }
 

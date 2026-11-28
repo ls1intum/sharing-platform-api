@@ -8,7 +8,6 @@ import com.fasterxml.jackson.annotation.JsonEnumDefaultValue;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonValue;
-import org.codeability.sharing.plugins.api.internal.Lists;
 
 /** User-provided exercise metadata returned by the platform. */
 @JsonInclude(JsonInclude.Include.ALWAYS)
@@ -50,21 +49,21 @@ public record UserProvidedMetadataDTO(
         String repositoryURL) {
 
     public UserProvidedMetadataDTO {
-        assesses = Lists.immutableCopy(assesses);
-        contributor = Lists.immutableCopy(contributor);
-        creator = Lists.immutableCopy(creator);
-        educationalLevel = Lists.immutableCopy(educationalLevel);
-        educationalUse = Lists.immutableCopy(educationalUse);
-        format = Lists.immutableCopy(format);
-        isBasedOn = Lists.immutableCopy(isBasedOn);
-        keyword = Lists.immutableCopy(keyword);
-        language = Lists.immutableCopy(language);
-        programmingLanguage = Lists.immutableCopy(programmingLanguage);
-        publisher = Lists.immutableCopy(publisher);
-        requires = Lists.immutableCopy(requires);
-        subject = Lists.immutableCopy(subject);
-        teaches = Lists.immutableCopy(teaches);
-        collectionContent = Lists.immutableCopy(collectionContent);
+        assesses = assesses == null ? null : assesses.stream().toList();
+        contributor = contributor == null ? null : contributor.stream().toList();
+        creator = creator == null ? null : creator.stream().toList();
+        educationalLevel = educationalLevel == null ? null : educationalLevel.stream().toList();
+        educationalUse = educationalUse == null ? null : educationalUse.stream().toList();
+        format = format == null ? null : format.stream().toList();
+        isBasedOn = isBasedOn == null ? null : isBasedOn.stream().toList();
+        keyword = keyword == null ? null : keyword.stream().toList();
+        language = language == null ? null : language.stream().toList();
+        programmingLanguage = programmingLanguage == null ? null : programmingLanguage.stream().toList();
+        publisher = publisher == null ? null : publisher.stream().toList();
+        requires = requires == null ? null : requires.stream().toList();
+        subject = subject == null ? null : subject.stream().toList();
+        teaches = teaches == null ? null : teaches.stream().toList();
+        collectionContent = collectionContent == null ? null : collectionContent.stream().toList();
     }
 
     /**
@@ -110,7 +109,7 @@ public record UserProvidedMetadataDTO(
     public record PublicVisibility(List<String> except) {
 
         public PublicVisibility {
-            except = Lists.immutableCopy(except);
+            except = except == null ? null : except.stream().toList();
         }
     }
 

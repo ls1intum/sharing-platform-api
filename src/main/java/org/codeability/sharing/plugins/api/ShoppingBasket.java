@@ -3,7 +3,6 @@ package org.codeability.sharing.plugins.api;
 
 import java.util.List;
 
-import org.codeability.sharing.plugins.api.internal.Lists;
 import org.codeability.sharing.plugins.api.search.SearchResultDTO;
 
 /**
@@ -17,7 +16,7 @@ import org.codeability.sharing.plugins.api.search.SearchResultDTO;
 public record ShoppingBasket(UserInfo userInfo, List<SearchResultDTO> exerciseInfo, long tokenValidUntil) {
 
     public ShoppingBasket {
-        exerciseInfo = Lists.immutableCopy(exerciseInfo);
+        exerciseInfo = exerciseInfo == null ? null : exerciseInfo.stream().toList();
     }
 
     /**

@@ -4,7 +4,6 @@ package org.codeability.sharing.plugins.api.search;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonValue;
-import org.codeability.sharing.plugins.api.internal.Lists;
 
 /**
  * A page of search results.
@@ -16,7 +15,7 @@ import org.codeability.sharing.plugins.api.internal.Lists;
 public record SearchResultsDTO(List<SearchResultDTO> searchResult, long hitCount, long pageStartIndex) {
 
     public SearchResultsDTO {
-        searchResult = Lists.immutableCopy(searchResult);
+        searchResult = searchResult == null ? null : searchResult.stream().toList();
     }
 
     public enum GitProjectVisibility {

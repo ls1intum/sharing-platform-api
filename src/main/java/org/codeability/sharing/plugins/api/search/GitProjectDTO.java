@@ -10,7 +10,6 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import org.codeability.sharing.plugins.api.internal.Lists;
 
 /** Repository metadata returned by the Sharing Platform. */
 @JsonInclude(JsonInclude.Include.ALWAYS)
@@ -34,12 +33,12 @@ public record GitProjectDTO(
         @JsonProperty("commit_id") String commitId) {
 
     public GitProjectDTO {
-        users = Lists.immutableCopy(users);
-        groups = Lists.immutableCopy(groups);
+        users = users == null ? null : users.stream().toList();
+        groups = groups == null ? null : groups.stream().toList();
     }
 
     @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
-    private static GitProjectDTO fromJson(
+    private GitProjectDTO(
             @JsonProperty("project_id") int id,
             @JsonProperty("project_name") String projectName,
             @JsonProperty("namespace") String namespace,
@@ -56,7 +55,7 @@ public record GitProjectDTO(
             @JsonProperty("description") String description,
             @JsonProperty("archived") boolean archived,
             @JsonProperty("commit_id") String commitId) {
-        return new GitProjectDTO(id, projectName, namespace, mainGroup, subGroup, url, WireTimestamp.parse(lastActivityAt),
+        this(id, projectName, namespace, mainGroup, subGroup, url, WireTimestamp.parse(lastActivityAt),
                 visibility, users, groups, starCount, openIssuesCount, forksCount, description, archived, commitId);
     }
 

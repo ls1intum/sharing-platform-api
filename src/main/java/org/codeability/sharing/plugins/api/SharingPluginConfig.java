@@ -4,7 +4,6 @@ package org.codeability.sharing.plugins.api;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
-import org.codeability.sharing.plugins.api.internal.Lists;
 
 /**
  * Configuration advertised by a plugin to the Sharing Platform.
@@ -19,7 +18,7 @@ public record SharingPluginConfig(String version, String pluginName, List<Action
     private static final String DEFAULT_VERSION = "0.1";
 
     public SharingPluginConfig {
-        actions = Lists.immutableCopy(actions);
+        actions = actions == null ? null : actions.stream().toList();
     }
 
     /** Creates a configuration with the default protocol version. */
@@ -28,8 +27,8 @@ public record SharingPluginConfig(String version, String pluginName, List<Action
     }
 
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-    private static SharingPluginConfig fromJson(JsonInput input) {
-        return new SharingPluginConfig(input.version, input.pluginName, input.actions);
+    private SharingPluginConfig(JsonInput input) {
+        this(input.version, input.pluginName, input.actions);
     }
 
     // The original bean default applies only when the sender omits version.

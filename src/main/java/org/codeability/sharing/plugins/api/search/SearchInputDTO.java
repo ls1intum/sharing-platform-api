@@ -4,7 +4,6 @@ package org.codeability.sharing.plugins.api.search;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
-import org.codeability.sharing.plugins.api.internal.Lists;
 
 /** Search terms, filters, ordering weights and pagination. */
 public record SearchInputDTO(
@@ -20,9 +19,9 @@ public record SearchInputDTO(
     private static final int DEFAULT_PAGE_SIZE = 10;
 
     public SearchInputDTO {
-        selectedRepository = Lists.immutableCopy(selectedRepository);
-        selectedUniversity = Lists.immutableCopy(selectedUniversity);
-        selectedFileFormat = Lists.immutableCopy(selectedFileFormat);
+        selectedRepository = selectedRepository == null ? null : selectedRepository.stream().toList();
+        selectedUniversity = selectedUniversity == null ? null : selectedUniversity.stream().toList();
+        selectedFileFormat = selectedFileFormat == null ? null : selectedFileFormat.stream().toList();
     }
 
     public SearchInputDTO(String fulltextQuery, SearchInputMetadataDTO metadata, List<String> selectedRepository,
@@ -36,8 +35,8 @@ public record SearchInputDTO(
     }
 
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-    private static SearchInputDTO fromJson(JsonInput input) {
-        return new SearchInputDTO(input.fulltextQuery, input.metadata, input.selectedRepository, input.selectedUniversity,
+    private SearchInputDTO(JsonInput input) {
+        this(input.fulltextQuery, input.metadata, input.selectedRepository, input.selectedUniversity,
                 input.selectedFileFormat, input.ordering, input.page, input.pageSize);
     }
 

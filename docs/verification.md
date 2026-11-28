@@ -6,15 +6,15 @@ The baseline is the published `org.codeability:SharingPluginPlatformAPI:1.2.1`. 
 
 | Measure | Published 1.2.1 | 2.0.0 candidate |
 | --- | ---: | ---: |
-| Main JAR | 43,646 B | 47,825 B |
+| Main JAR | 43,646 B | 47,659 B |
 | Direct production dependencies | 3 | 1 |
 | Additional transitive production dependencies | 27 | 0 |
-| Runtime classpath including API JAR | 31 JARs, 9,180,410 B | 2 JARs, 132,037 B |
+| Runtime classpath including API JAR | 31 JARs, 9,180,410 B | 2 JARs, 131,871 B |
 | OSV advisory matches | 17 | 0 |
 | Java class-file major version | 55 (Java 11) | 69 (Java 25) |
 | REST protocol | 1.2.1 published baseline | Matches the tested 1.2.1 request, response and checksum fixtures |
 
-The standalone runtime shrinks by **9,048,373 bytes (98.6%)**. The record-based JAR is 4,706 bytes larger than the compact bean-based candidate. It bundles the license and retains source filenames and stack-trace line numbers. Local-variable debug tables are omitted, and CI publishes the OpenAPI file alongside the JARs. The 17 baseline matches affect Commons Lang (1), Jackson Core 2 (4), and Jackson Databind 2 (12). The old graph also contained dependencies with MIT, BSD, EPL, and other license declarations. The candidate’s only production dependency declares Apache-2.0.
+The standalone runtime shrinks by **9,048,539 bytes (98.6%)**. The record-based JAR is 4,540 bytes larger than the compact bean-based candidate. It bundles the license and retains source filenames and stack-trace line numbers. Local-variable debug tables are omitted, and CI publishes the OpenAPI file alongside the JARs. The 17 baseline matches affect Commons Lang (1), Jackson Core 2 (4), and Jackson Databind 2 (12). The old graph also contained dependencies with MIT, BSD, EPL, and other license declarations. The candidate’s only production dependency declares Apache-2.0.
 
 | Dependency or family | Disposition |
 | --- | --- |
@@ -35,8 +35,8 @@ Measured against Artemis develop commit `d8fc4519563de28366e80edd77d2020a2c7a515
 | Measure | Before | After | Reduction |
 | --- | ---: | ---: | ---: |
 | Resolved production runtime JARs | 483 | 482 | 1 |
-| Resolved production runtime bytes | 378,040,373 | 377,250,888 | 789,485 B |
-| Server WAR bytes | 405,973,387 | 405,183,737 | 789,650 B |
+| Resolved production runtime bytes | 378,040,373 | 377,250,722 | 789,651 B |
+| Server WAR bytes | 405,973,387 | 405,183,571 | 789,816 B |
 
 The only resolved artifact changes were the API replacement and removal of the 793,664-byte GitLab4J JAR. WAR inspection confirmed removal of GitLab4J and the absence of the Jersey client, HK2 injection, MIME, Javassist, and Jackson JAXB adapter JARs. Artemis's existing runtime hygiene check now rejects GitLab4J.
 
@@ -46,4 +46,4 @@ The Artemis checkout ran `verifyRuntimeClasspathHygiene` and `./gradlew test -x 
 
 ## Interoperability scope
 
-The JSON fixtures are representative payloads serialized with the published 1.2.1 JAR. The suite verifies them with Jackson 3 and compares checksums captured from 1.2.1 for UTF-8 and US-ASCII JVM defaults. It covers the platform’s timestamp variants, enum capitalization, malformed input, omitted fields, explicit nulls, legacy exercise IDs, and defensive copies in the records. The platform server source at `4fe27336ddd21452b9dd0974e821a03ec6bad806` confirms the connector routes and the location of its internal visibility mapping. The public basket endpoint returned an empty HTTP 200 response for an unknown token. End-to-end verification with the live platform requires an issued API key and a registered, reachable Artemis instance.
+The JSON fixtures are representative payloads serialized with the published 1.2.1 JAR. The suite verifies them with Jackson 3 and compares checksums captured from 1.2.1 for UTF-8 and US-ASCII JVM defaults. It covers the platform’s timestamp variants, enum capitalization, malformed input, omitted fields, explicit nulls, legacy exercise IDs, and defensive copies in the records. Three private constructor inputs preserve defaults for omitted fields in plugin configurations, search queries, and search results. Jackson binds omitted record constructor arguments to null or zero without those inputs. The platform server source at `4fe27336ddd21452b9dd0974e821a03ec6bad806` confirms the connector routes and the location of its internal visibility mapping. The public basket endpoint returned an empty HTTP 200 response for an unknown token. End-to-end verification with the live platform requires an issued API key and a registered, reachable Artemis instance.
