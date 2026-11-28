@@ -84,9 +84,9 @@ public class ExerciseId {
 	 * @return the extended path
 	 */
 	public String extendPath(String extraPath) {
-		if (isEmpty(path))
+		if (path == null || path == "")
 			return extraPath;
-		if (isEmpty(extraPath))
+		if (extraPath == null || extraPath == "")
 			return path;
 		if (extraPath.startsWith("/"))
 			return "/" + path + extraPath;
